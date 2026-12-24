@@ -128,7 +128,31 @@ public final class StructureGhosts {
      * A hatch the structure will take, in the same unrotated space as {@link #blocks}: where it stands, the step out
      * of its front, and whether that seat is a fluid hatch or an item bus, on the way out or the way in.
      */
-    public record Hatch(int dx, int dy, int dz, int fx, int fy, int fz, boolean fluid, boolean output) {}
+    public record Hatch(int dx, int dy, int dz, int fx, int fy, int fz, boolean fluid, boolean output, int roles) {
+
+        /** A pipe hatch: item bus or fluid hatch of that direction. */
+        public Hatch(final int dx, final int dy, final int dz, final int fx, final int fy, final int fz,
+            final boolean fluid, final boolean output) {
+            this(
+                dx,
+                dy,
+                dz,
+                fx,
+                fy,
+                fz,
+                fluid,
+                output,
+                fluid
+                    ? (output ? com.gtnhplanner.logistics.HatchKind.FLUID_OUT
+                        : com.gtnhplanner.logistics.HatchKind.FLUID_IN)
+                    : (output ? com.gtnhplanner.logistics.HatchKind.ITEM_OUT
+                        : com.gtnhplanner.logistics.HatchKind.ITEM_IN));
+        }
+
+        public boolean allows(final int bit) {
+            return (roles & bit) != 0;
+        }
+    }
 
     /**
      * Where that kind of hatch may sit on a built ghost: every casing the structure's definition allows. Empty when
@@ -137,6 +161,18 @@ public final class StructureGhosts {
     public static java.util.List<Hatch> hatches(final Ghost ghost, final boolean fluid, final boolean output) {
         try {
             return StructureGhostBuilder.hatches(ghost, fluid, output);
+        } catch (final LinkageError | RuntimeException e) {
+            return java.util.List.of();
+        }
+    }
+
+    /**
+     * Every hatch seat the structure will take, including energy, dynamo, maintenance, muffler and ME buses. Empty
+     * when the definition could not be read.
+     */
+    public static java.util.List<Hatch> allHatches(final Ghost ghost) {
+        try {
+            return StructureGhostBuilder.allHatches(ghost);
         } catch (final LinkageError | RuntimeException e) {
             return java.util.List.of();
         }

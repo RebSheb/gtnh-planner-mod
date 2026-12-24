@@ -323,6 +323,14 @@ public final class SettingsPanel extends Widget<SettingsPanel> implements Intera
                         PlannerSettings::setArLens).about("Shows or hides everything below."),
                     toggle("Shared bus", null, PlannerSettings::sharedPipes, PlannerSettings::setSharedPipes)
                         .about("Joins machines moving the same thing onto one pipe."),
+                    toggle("Blueprints", null, PlannerSettings::blueprints, PlannerSettings::setBlueprints).about(
+                        "Shows a loaded blueprint hologram and AE2 cables. Load one with /gtnhbp. Off until you turn it on."),
+                    toggle(
+                        "Hide matched",
+                        null,
+                        PlannerSettings::blueprintHideMatched,
+                        PlannerSettings::setBlueprintHideMatched)
+                            .about("Hides blueprint blocks a diff file says are already built."),
                     toggle(
                         "Cards",
                         PlannerKeys.held(PlannerKeys.FOCUS),

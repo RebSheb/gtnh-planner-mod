@@ -108,11 +108,21 @@ final class StructureGhostBuilder {
         try {
             final List<StructureGhosts.Hatch> seats = new ArrayList<>();
             for (final StructureGhosts.Hatch seat : HatchSeats.of(ghost)) {
+                if ((seat.roles() & HatchKind.PIPE_MASK) == 0) continue;
                 if (seat.fluid() == fluid && seat.output() == output) seats.add(seat);
             }
             if (!seats.isEmpty()) return seats;
         } catch (final LinkageError | RuntimeException ignored) {}
         return placedHatches(built, fluid, output);
+    }
+
+    /** Every seat, not only pipe hatches. */
+    static List<StructureGhosts.Hatch> allHatches(final StructureGhosts.Ghost ghost) {
+        try {
+            return HatchSeats.of(ghost);
+        } catch (final LinkageError | RuntimeException e) {
+            return List.of();
+        }
     }
 
     /** Hatches the preview actually built, used only when the structure would not say where they may go. */

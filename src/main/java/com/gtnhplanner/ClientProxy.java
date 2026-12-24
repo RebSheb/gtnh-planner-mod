@@ -56,7 +56,8 @@ public class ClientProxy extends CommonProxy {
         // Plan cards placed on blocks: placing them, seeing them, and the plan overlaid on the world.
         for (final Object world : new Object[] { com.gtnhplanner.ui.world.LinkPicker.INSTANCE,
             com.gtnhplanner.ui.world.LinkTarget.INSTANCE, com.gtnhplanner.ui.world.WorldView.INSTANCE,
-            com.gtnhplanner.ui.world.PlanOverlay.INSTANCE, com.gtnhplanner.ui.world.PlacementKeys.INSTANCE }) {
+            com.gtnhplanner.ui.world.PlanOverlay.INSTANCE, com.gtnhplanner.ui.world.PlacementKeys.INSTANCE,
+            com.gtnhplanner.ui.world.BlueprintOverlay.INSTANCE }) {
             MinecraftForge.EVENT_BUS.register(world);
             FMLCommonHandler.instance()
                 .bus()
@@ -75,6 +76,7 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS.register(com.gtnhplanner.ui.sound.ScreenSounds.INSTANCE);
         ClientCommandHandler.instance.registerCommand(new ImportCommand());
         ClientCommandHandler.instance.registerCommand(new com.gtnhplanner.client.OpenPlanCommand());
+        ClientCommandHandler.instance.registerCommand(new com.gtnhplanner.client.BlueprintCommand());
         // The website's "Open in the mod": plans it sends to this game, asked about before they open.
         ClientCommandHandler.instance.registerCommand(new com.gtnhplanner.client.WebsiteCommand());
         com.gtnhplanner.client.WebsiteInbox.start();

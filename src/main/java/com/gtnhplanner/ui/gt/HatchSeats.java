@@ -129,9 +129,9 @@ final class HatchSeats {
                         for (final int[] hit : hits) {
                             if (hit[3] == 0) continue;
                             final int[] face = openFace(hit[0], hit[1], hit[2], occupied);
-                            for (int kind = 0; kind < 4; kind++) {
+                            for (int kind = 0; kind < HatchKind.KIND_COUNT; kind++) {
                                 if ((hit[3] & (1 << kind)) == 0) continue;
-                                final long key = pack(hit[0], hit[1], hit[2]) << 2 | kind;
+                                final long key = pack(hit[0], hit[1], hit[2]) << 4 | kind;
                                 found.putIfAbsent(
                                     key,
                                     new StructureGhosts.Hatch(
@@ -142,7 +142,8 @@ final class HatchSeats {
                                         face[1],
                                         face[2],
                                         kind < 2,
-                                        (kind & 1) == 1));
+                                        (kind & 1) == 1,
+                                        1 << kind));
                             }
                         }
                     }
@@ -249,7 +250,7 @@ final class HatchSeats {
         }
         if (filter == null) return 0;
         int bits = 0;
-        for (int kind = 0; kind < 4; kind++) {
+        for (int kind = 0; kind < HatchKind.KIND_COUNT; kind++) {
             if (samples[kind] == null) continue;
             try {
                 final Predicate test = (Predicate) filter.apply(fresh, trigger);
@@ -298,15 +299,21 @@ final class HatchSeats {
 
     private static ItemStack[] samples() {
         if (samples != null) return samples;
-        final ItemStack[] out = new ItemStack[4];
+        final ItemStack[] out = new ItemStack[HatchKind.KIND_COUNT];
         for (final IMetaTileEntity machine : GregTechAPI.METATILEENTITIES) {
             if (machine == null) continue;
             final String name = machine.getClass()
                 .getSimpleName();
-            for (int kind = 0; kind < 4; kind++) {
-                if (out[kind] != null) continue;
+            int bits = 0;
+            try {
+                bits = HatchKind.kindsIn(name);
+            } catch (final RuntimeException ignored) {
+                continue;
+            }
+            for (int kind = 0; kind < HatchKind.KIND_COUNT; kind++) {
+                if (out[kind] != null || (bits & 1 << kind) == 0) continue;
                 try {
-                    if (HatchKind.matches(name, kind < 2, (kind & 1) == 1)) out[kind] = machine.getStackForm(1);
+                    out[kind] = machine.getStackForm(1);
                 } catch (final RuntimeException ignored) {}
             }
         }

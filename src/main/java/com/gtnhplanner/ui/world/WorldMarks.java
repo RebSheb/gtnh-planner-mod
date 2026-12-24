@@ -408,6 +408,11 @@ final class WorldMarks {
         GL11.glPopMatrix();
     }
 
+    /** A translucent cube inside a block, used for AE2 cable tubes and blueprint tints. */
+    static void fill(final int x, final int y, final int z, final int rgb, final float alpha, final float inset) {
+        box(x + inset, y + inset, z + inset, x + 1 - inset, y + 1 - inset, z + 1 - inset, rgb, alpha);
+    }
+
     private static void box(final double x0, final double y0, final double z0, final double x1, final double y1,
         final double z1, final int rgb, final float alpha) {
         final Tessellator t = Tessellator.instance;
