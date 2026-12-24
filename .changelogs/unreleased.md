@@ -6,7 +6,7 @@
 
 ## Better
 
-- Blueprint diffs mark placeholders as grey dashed ghosts and unloaded chunks as violet. They are not drawn as a mismatch.
+- Blueprint diffs mark placeholders as grey dashed ghosts and unloaded chunks as violet. They are not drawn as a mismatch. A relative sidecar lines up with the hologram's origin.
 - `/gtnhbp route` skips chunks that are not loaded and stops after a large volume instead of walking the whole box.
 - Deleting a drawer puts its rate back on the machine it hung off. Deleting a drawer between machines wires them straight together when there is only one way to.
 

@@ -83,4 +83,23 @@ public enum HatchRole {
         for (final HatchRole role : values()) if (role.bitIndex == index) return role;
         return ITEM_IN;
     }
+
+    /** Player-facing hatch-picker row. */
+    public String label() {
+        return switch (this) {
+            case ITEM_IN -> "Input Bus";
+            case ITEM_OUT -> "Output Bus";
+            case FLUID_IN -> "Input Hatch";
+            case FLUID_OUT -> "Output Hatch";
+            case ENERGY -> "Energy Hatch";
+            case DYNAMO -> "Dynamo Hatch";
+            case MAINTENANCE -> "Maintenance Hatch";
+            case MUFFLER -> "Muffler Hatch";
+            case ME_ITEM_IN -> "ME Input Bus";
+            case ME_ITEM_OUT -> "ME Output Bus";
+            case ME_FLUID_IN -> "ME Input Hatch";
+            case ME_FLUID_OUT -> "ME Output Hatch";
+            case OTHER -> "Other";
+        };
+    }
 }

@@ -57,7 +57,7 @@ public final class HatchPickerGui extends GuiScreen {
         int y = 40;
         for (int i = 0; i < roles.size(); i++) {
             final HatchRole r = roles.get(i);
-            buttonList.add(new GuiButton(i, left, y, 240, 18, (r == role ? "> " : "  ") + label(r)));
+            buttonList.add(new GuiButton(i, left, y, 240, 18, (r == role ? "> " : "  ") + r.label()));
             y += 20;
         }
         y += 6;
@@ -192,28 +192,10 @@ public final class HatchPickerGui extends GuiScreen {
                 tier == null || tier.isEmpty() ? null : tier,
                 empty(filter == null ? null : filter.getText()),
                 empty(subnet == null ? null : subnet.getText())));
-        WorldView.say("Hatch: " + label(role));
+        WorldView.say("Hatch: " + role.label());
     }
 
     private static String empty(final String s) {
         return s == null || s.isBlank() ? null : s;
-    }
-
-    private static String label(final HatchRole role) {
-        return switch (role) {
-            case ITEM_IN -> "Input Bus";
-            case ITEM_OUT -> "Output Bus";
-            case FLUID_IN -> "Input Hatch";
-            case FLUID_OUT -> "Output Hatch";
-            case ENERGY -> "Energy Hatch";
-            case DYNAMO -> "Dynamo Hatch";
-            case MAINTENANCE -> "Maintenance Hatch";
-            case MUFFLER -> "Muffler Hatch";
-            case ME_ITEM_IN -> "ME Input Bus";
-            case ME_ITEM_OUT -> "ME Output Bus";
-            case ME_FLUID_IN -> "ME Input Hatch";
-            case ME_FLUID_OUT -> "ME Output Hatch";
-            case OTHER -> "Other";
-        };
     }
 }

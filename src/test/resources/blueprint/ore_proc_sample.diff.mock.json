@@ -1,0 +1,869 @@
+{
+  "syntheticFixture": true,
+  "note": "SYNTHETIC mock diff for visual tint testing in gtnh-planner-mod. NOT produced by a live agentbridge server. Positions are blueprint-relative coordinates of samples/ore_proc_sample.blueprint.json.",
+  "file": "ore_proc_sample.blueprint.json",
+  "dim": 0,
+  "coordinateSpace": "relative",
+  "matched": [
+    {
+      "x": 11,
+      "y": 0,
+      "z": 0,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 0,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 0,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 1,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 1,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 1,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 1,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 1,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 2,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 2,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 2,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 2,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 2,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 3,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 3,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 3,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 3,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 3,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      },
+      "found": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      },
+      "found": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      },
+      "found": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      },
+      "found": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      },
+      "found": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 16,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 17,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 18,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 19,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 20,
+      "y": 0,
+      "z": 4,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      },
+      "found": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      },
+      "found": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      },
+      "found": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      },
+      "found": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      },
+      "found": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    }
+  ],
+  "missing": [
+    {
+      "x": 12,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      }
+    },
+    {
+      "x": 16,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 17,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 18,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 19,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 20,
+      "y": 0,
+      "z": 5,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 6,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 6,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 6,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 6,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    }
+  ],
+  "wrong": [
+    {
+      "x": 8,
+      "y": 0,
+      "z": 6,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      },
+      "found": {
+        "registryName": "minecraft:stone",
+        "meta": 0
+      },
+      "reason": "registryName"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 6,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "minecraft:stone",
+        "meta": 0
+      },
+      "reason": "registryName"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 6,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "minecraft:stone",
+        "meta": 0
+      },
+      "reason": "registryName"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 6,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 4
+      },
+      "found": {
+        "registryName": "minecraft:stone",
+        "meta": 0
+      },
+      "reason": "registryName"
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 15,
+      "expected": {
+        "registryName": "gregtech:gt.blockcasings5",
+        "meta": 0
+      },
+      "found": {
+        "registryName": "gregtech:gt.blockcasings5",
+        "meta": 2
+      },
+      "reason": "meta"
+    },
+    {
+      "x": 13,
+      "y": 1,
+      "z": 16,
+      "expected": {
+        "registryName": "gregtech:gt.blockcasings5",
+        "meta": 0
+      },
+      "found": {
+        "registryName": "gregtech:gt.blockcasings5",
+        "meta": 2
+      },
+      "reason": "meta"
+    }
+  ],
+  "placeholders": [
+    {
+      "x": 5,
+      "y": 0,
+      "z": 9,
+      "expected": {
+        "registryName": "unverified:power_eu",
+        "meta": 0
+      },
+      "found": {
+        "registryName": "gregtech:gt.blockmachines",
+        "meta": 0
+      },
+      "label": "Power Branch (North)"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 9,
+      "expected": {
+        "registryName": "unverified:power_eu",
+        "meta": 0
+      },
+      "found": {
+        "registryName": "gregtech:gt.blockmachines",
+        "meta": 0
+      },
+      "label": "Power Branch (North)"
+    },
+    {
+      "x": 18,
+      "y": 0,
+      "z": 9,
+      "expected": {
+        "registryName": "unverified:power_eu",
+        "meta": 0
+      },
+      "found": {
+        "registryName": "gregtech:gt.blockmachines",
+        "meta": 0
+      },
+      "label": "Power Branch (North)"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 10,
+      "expected": {
+        "registryName": "unverified:power_eu",
+        "meta": 0
+      },
+      "found": {
+        "registryName": "gregtech:gt.blockmachines",
+        "meta": 0
+      },
+      "label": "Power Branch (North)"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 10,
+      "expected": {
+        "registryName": "unverified:power_eu",
+        "meta": 0
+      },
+      "found": {
+        "registryName": "gregtech:gt.blockmachines",
+        "meta": 0
+      },
+      "label": "Power Branch (North)"
+    },
+    {
+      "x": 18,
+      "y": 0,
+      "z": 10,
+      "expected": {
+        "registryName": "unverified:power_eu",
+        "meta": 0
+      },
+      "found": {
+        "registryName": "gregtech:gt.blockmachines",
+        "meta": 0
+      },
+      "label": "Power Branch (North)"
+    }
+  ],
+  "unloaded": [
+    {
+      "x": 18,
+      "y": 0,
+      "z": 6,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 19,
+      "y": 0,
+      "z": 6,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 20,
+      "y": 0,
+      "z": 6,
+      "expected": {
+        "registryName": "gtplusplus:blockcasings.2",
+        "meta": 5
+      }
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 7,
+      "expected": {
+        "registryName": "miscutils:blockcasings",
+        "meta": 7
+      }
+    }
+  ],
+  "extraObstacles": [
+    {
+      "x": 3,
+      "y": 3,
+      "z": 11,
+      "found": {
+        "registryName": "minecraft:stone",
+        "meta": 0
+      }
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 11,
+      "found": {
+        "registryName": "minecraft:stone",
+        "meta": 0
+      }
+    }
+  ]
+}

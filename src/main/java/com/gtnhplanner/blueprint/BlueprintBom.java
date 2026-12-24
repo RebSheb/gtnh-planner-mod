@@ -35,7 +35,7 @@ public final class BlueprintBom {
     }
 
     public static Report of(final Blueprint blueprint, @Nullable final BlueprintDiff diff) {
-        final Set<Vec3i> matched = diff == null ? Set.of() : Set.copyOf(diff.matched());
+        final Set<Vec3i> matched = matchedWorld(blueprint, diff);
         final Map<String, Acc> craft = new LinkedHashMap<>();
         final Map<String, Acc> placeholders = new LinkedHashMap<>();
         int subtracted = 0;
@@ -104,6 +104,13 @@ public final class BlueprintBom {
         }
         return role + (h.tier() == null || h.tier()
             .isBlank() ? "" : " " + h.tier());
+    }
+
+    private static Set<Vec3i> matchedWorld(final Blueprint blueprint, @Nullable final BlueprintDiff diff) {
+        if (diff == null) return Set.of();
+        final java.util.LinkedHashSet<Vec3i> out = new java.util.LinkedHashSet<>();
+        for (final Vec3i p : diff.matched()) out.add(diff.worldOf(p, blueprint));
+        return out;
     }
 
     private static String ae2Key(final Blueprint.Ae2Edge edge) {

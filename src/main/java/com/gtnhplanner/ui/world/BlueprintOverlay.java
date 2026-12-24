@@ -30,6 +30,7 @@ import com.gtnhplanner.blueprint.DiffTint;
 import com.gtnhplanner.blueprint.Vec3i;
 import com.gtnhplanner.blueprint.ae2.Ae2CableType;
 import com.gtnhplanner.blueprint.ae2.Ae2Color;
+import com.gtnhplanner.blueprint.ae2.Ae2Edges;
 import com.gtnhplanner.blueprint.game.BlueprintSession;
 import com.gtnhplanner.ui.PlannerSettings;
 import com.gtnhplanner.ui.theme.Hyb;
@@ -65,7 +66,7 @@ public final class BlueprintOverlay {
         if (!on() || !BlueprintSession.drawable(mc)) return;
         final Blueprint b = BlueprintSession.blueprint();
         final BlueprintDiff diff = BlueprintSession.diff();
-        final Map<Vec3i, DiffTint> tints = diff.index();
+        final Map<Vec3i, DiffTint> tints = diff.index(b);
         boolean begun = false;
         try {
             WorldMarks.begin();
@@ -206,7 +207,7 @@ public final class BlueprintOverlay {
                 final Ae2Color color = Ae2Color.parse(edge.cableColor());
                 final boolean warn = !edge.warnings()
                     .isEmpty();
-                final String extra = extra(edge);
+                final String extra = Ae2Edges.badgeExtra(edge);
                 final double d = WorldMarks.distance(mid.x(), mid.y(), mid.z());
                 if (d > PlannerSettings.arRange()) continue;
                 final float scale = (float) (0.012 * Math.max(1, d / 10));
@@ -255,21 +256,6 @@ public final class BlueprintOverlay {
             GL11.glDisable(GL11.GL_TEXTURE_2D);
             GL11.glEnable(GL11.GL_DEPTH_TEST);
         }
-    }
-
-    private static String extra(final Ae2Edge edge) {
-        final StringBuilder s = new StringBuilder();
-        if (edge.subnetId() != null && !edge.subnetId()
-            .isEmpty()) s.append(edge.subnetId());
-        for (final String w : edge.warnings()) {
-            if (s.length() > 0) s.append(' ');
-            if ("p2p".equals(w)) s.append("P2P 2→32");
-            else if ("mixed-colour".equals(w)) s.append("colour!");
-            else if ("unreachable".equals(w)) s.append("no path");
-            else if ("overload".equals(w)) s.append("overload");
-            else if ("dense".equals(w)) s.append("dense");
-        }
-        return s.toString();
     }
 
     @SubscribeEvent

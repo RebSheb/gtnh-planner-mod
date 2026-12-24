@@ -15,28 +15,87 @@ import com.google.gson.JsonParser;
 /**
  * Optional sidecar {@code <stem>.diff.json}: planned vs built blocks. Missing is fine; the hologram then draws every
  * ghost the same. Aligns with agentbridge-29c8471: {@code placeholders[]} and {@code unloaded[]} are first-class, and
- * optional {@code summary}, {@code syntheticFixture}, {@code ae2LiveChannelsNote} are tolerated.
+ * optional {@code summary}, {@code syntheticFixture}, {@code ae2LiveChannelsNote} are tolerated. Cell objects may carry
+ * {@code expected}/{@code found} specs and {@code label} without failing the parse.
  */
-public record BlueprintDiff(List<Vec3i> matched, List<Vec3i> missing, List<Vec3i> wrong, List<Vec3i> extraObstacles,
-    List<Vec3i> placeholders, List<Vec3i> unloaded, @Nullable String summary, boolean syntheticFixture,
-    @Nullable String ae2LiveChannelsNote) {
+public record BlueprintDiff(List<Hit> matchedHits, List<Hit> missingHits, List<Hit> wrongHits,
+    List<Hit> extraObstacleHits, List<Hit> placeholderHits, List<Hit> unloadedHits, @Nullable String summary,
+    boolean syntheticFixture, @Nullable String ae2LiveChannelsNote, String coordinateSpace) {
 
     public BlueprintDiff {
-        matched = matched == null ? List.of() : List.copyOf(matched);
-        missing = missing == null ? List.of() : List.copyOf(missing);
-        wrong = wrong == null ? List.of() : List.copyOf(wrong);
-        extraObstacles = extraObstacles == null ? List.of() : List.copyOf(extraObstacles);
-        placeholders = placeholders == null ? List.of() : List.copyOf(placeholders);
-        unloaded = unloaded == null ? List.of() : List.copyOf(unloaded);
+        matchedHits = copy(matchedHits);
+        missingHits = copy(missingHits);
+        wrongHits = copy(wrongHits);
+        extraObstacleHits = copy(extraObstacleHits);
+        placeholderHits = copy(placeholderHits);
+        unloadedHits = copy(unloadedHits);
+        coordinateSpace = Blueprint.RELATIVE.equalsIgnoreCase(coordinateSpace) ? Blueprint.RELATIVE : Blueprint.WORLD;
+    }
+
+    public record Spec(@Nullable String registryName, int meta) {}
+
+    public record Hit(Vec3i position, @Nullable Spec expected, @Nullable Spec found, @Nullable String label,
+        @Nullable String reason) {
+
+        public Hit {
+            position = position == null ? new Vec3i(0, 0, 0) : position;
+        }
     }
 
     public static BlueprintDiff none() {
-        return new BlueprintDiff(List.of(), List.of(), List.of(), List.of(), List.of(), List.of(), null, false, null);
+        return new BlueprintDiff(
+            List.of(),
+            List.of(),
+            List.of(),
+            List.of(),
+            List.of(),
+            List.of(),
+            null,
+            false,
+            null,
+            Blueprint.WORLD);
+    }
+
+    public boolean relative() {
+        return Blueprint.RELATIVE.equals(coordinateSpace);
+    }
+
+    /** Diff cell in the blueprint's world space. Relative sidecars are origin + local. */
+    public Vec3i worldOf(final Vec3i position, final Blueprint blueprint) {
+        if (position == null) return new Vec3i(0, 0, 0);
+        return relative() && blueprint != null ? blueprint.world(position) : position;
     }
 
     public boolean empty() {
-        return matched.isEmpty() && missing
-            .isEmpty() && wrong.isEmpty() && extraObstacles.isEmpty() && placeholders.isEmpty() && unloaded.isEmpty();
+        return matchedHits.isEmpty() && missingHits.isEmpty()
+            && wrongHits.isEmpty()
+            && extraObstacleHits.isEmpty()
+            && placeholderHits.isEmpty()
+            && unloadedHits.isEmpty();
+    }
+
+    public List<Vec3i> matched() {
+        return pos(matchedHits);
+    }
+
+    public List<Vec3i> missing() {
+        return pos(missingHits);
+    }
+
+    public List<Vec3i> wrong() {
+        return pos(wrongHits);
+    }
+
+    public List<Vec3i> extraObstacles() {
+        return pos(extraObstacleHits);
+    }
+
+    public List<Vec3i> placeholders() {
+        return pos(placeholderHits);
+    }
+
+    public List<Vec3i> unloaded() {
+        return pos(unloadedHits);
     }
 
     public static BlueprintDiff parse(@Nullable final String json) {
@@ -50,15 +109,16 @@ public record BlueprintDiff(List<Vec3i> matched, List<Vec3i> missing, List<Vec3i
         if (!rootEl.isJsonObject()) return none();
         final JsonObject o = rootEl.getAsJsonObject();
         return new BlueprintDiff(
-            vecs(o, "matched"),
-            vecs(o, "missing"),
-            vecs(o, "wrong"),
-            vecs(o, "extraObstacles"),
-            vecs(o, "placeholders"),
-            vecs(o, "unloaded"),
+            hits(o, "matched"),
+            hits(o, "missing"),
+            hits(o, "wrong"),
+            hits(o, "extraObstacles"),
+            hits(o, "placeholders"),
+            hits(o, "unloaded"),
             text(o, "summary"),
             bool(o, "syntheticFixture"),
-            text(o, "ae2LiveChannelsNote"));
+            text(o, "ae2LiveChannelsNote"),
+            space(o));
     }
 
     /**
@@ -69,31 +129,92 @@ public record BlueprintDiff(List<Vec3i> matched, List<Vec3i> missing, List<Vec3i
         return index().get(world);
     }
 
+    @Nullable
+    public Hit hit(final Vec3i world) {
+        final Map<Vec3i, Hit> map = new LinkedHashMap<>();
+        putHits(map, matchedHits);
+        putHits(map, placeholderHits);
+        putHits(map, unloadedHits);
+        putHits(map, missingHits);
+        putHits(map, wrongHits);
+        putHits(map, extraObstacleHits);
+        return map.get(world);
+    }
+
     public Map<Vec3i, DiffTint> index() {
+        return index(null);
+    }
+
+    /** Tint keys in world space when this sidecar is relative to {@code blueprint}. */
+    public Map<Vec3i, DiffTint> index(@Nullable final Blueprint blueprint) {
         final Map<Vec3i, DiffTint> out = new LinkedHashMap<>();
-        for (final Vec3i p : matched) out.putIfAbsent(p, DiffTint.MATCHED);
-        for (final Vec3i p : placeholders) out.put(p, DiffTint.PLACEHOLDER);
-        for (final Vec3i p : unloaded) out.put(p, DiffTint.UNLOADED);
-        for (final Vec3i p : missing) out.put(p, DiffTint.MISSING);
-        for (final Vec3i p : wrong) out.put(p, DiffTint.WRONG);
-        for (final Vec3i p : extraObstacles) out.put(p, DiffTint.OBSTACLE);
+        putTint(out, matched(), DiffTint.MATCHED, blueprint, false);
+        putTint(out, placeholders(), DiffTint.PLACEHOLDER, blueprint, true);
+        putTint(out, unloaded(), DiffTint.UNLOADED, blueprint, true);
+        putTint(out, missing(), DiffTint.MISSING, blueprint, true);
+        putTint(out, wrong(), DiffTint.WRONG, blueprint, true);
+        putTint(out, extraObstacles(), DiffTint.OBSTACLE, blueprint, true);
         return out;
     }
 
-    private static List<Vec3i> vecs(final JsonObject o, final String key) {
-        final List<Vec3i> out = new ArrayList<>();
+    private void putTint(final Map<Vec3i, DiffTint> out, final List<Vec3i> cells, final DiffTint tint,
+        @Nullable final Blueprint blueprint, final boolean overwrite) {
+        for (final Vec3i p : cells) {
+            final Vec3i key = worldOf(p, blueprint);
+            if (overwrite) out.put(key, tint);
+            else out.putIfAbsent(key, tint);
+        }
+    }
+
+    private static void putHits(final Map<Vec3i, Hit> map, final List<Hit> hits) {
+        for (final Hit h : hits) map.put(h.position(), h);
+    }
+
+    private static List<Hit> copy(final List<Hit> hits) {
+        return hits == null ? List.of() : List.copyOf(hits);
+    }
+
+    private static List<Vec3i> pos(final List<Hit> hits) {
+        final List<Vec3i> out = new ArrayList<>(hits.size());
+        for (final Hit h : hits) out.add(h.position());
+        return List.copyOf(out);
+    }
+
+    private static List<Hit> hits(final JsonObject o, final String key) {
+        final List<Hit> out = new ArrayList<>();
         if (!o.has(key) || !o.get(key)
             .isJsonArray()) return out;
         for (final JsonElement el : o.getAsJsonArray(key)) {
             if (el.isJsonArray()) {
                 final JsonArray a = el.getAsJsonArray();
-                out.add(new Vec3i(i(a, 0), i(a, 1), i(a, 2)));
+                out.add(new Hit(new Vec3i(i(a, 0), i(a, 1), i(a, 2)), null, null, null, null));
             } else if (el.isJsonObject()) {
                 final JsonObject p = el.getAsJsonObject();
-                out.add(new Vec3i(n(p, "x"), n(p, "y"), n(p, "z")));
+                out.add(
+                    new Hit(
+                        new Vec3i(n(p, "x"), n(p, "y"), n(p, "z")),
+                        spec(p, "expected"),
+                        spec(p, "found"),
+                        text(p, "label"),
+                        text(p, "reason")));
             }
         }
         return out;
+    }
+
+    @Nullable
+    private static Spec spec(final JsonObject o, final String key) {
+        if (!o.has(key) || o.get(key)
+            .isJsonNull()) return null;
+        try {
+            final JsonElement el = o.get(key);
+            if (!el.isJsonObject()) return null;
+            final JsonObject s = el.getAsJsonObject();
+            final String name = text(s, "registryName");
+            return new Spec(name, n(s, "meta"));
+        } catch (final RuntimeException e) {
+            return null;
+        }
     }
 
     private static int i(final JsonArray a, final int at) {
@@ -138,5 +259,10 @@ public record BlueprintDiff(List<Vec3i> matched, List<Vec3i> missing, List<Vec3i
         } catch (final RuntimeException e) {
             return false;
         }
+    }
+
+    private static String space(final JsonObject o) {
+        final String raw = text(o, "coordinateSpace");
+        return Blueprint.RELATIVE.equalsIgnoreCase(raw) ? Blueprint.RELATIVE : Blueprint.WORLD;
     }
 }
