@@ -36,6 +36,8 @@ Right-click a hatch ghost to pick its role (Esc cancels). A blueprint for dimens
 
 Sidecar arrays: `matched`, `missing`, `wrong`, `extraObstacles`, `placeholders`, `unloaded`. Optional `summary`, `syntheticFixture`, `ae2LiveChannelsNote` are ignored if odd-shaped.
 
+`/planner/diff` from agentbridge-474cf22 may arrive as `{"ok":true,"data":{...}}` (or `{"ok":false,"error":"..."}`). The hologram unwraps `data` and treats **row** `x,y,z` as **world** (`origin + local`, so `y` is already 64 when the origin is 64). `coordinateSpace: "relative"` on that payload is the *blueprint's* space, not the rows — it must not add origin again. A tiny legacy sidecar with only `"coordinateSpace":"relative"` and local xyz still shifts by origin. Rows are usually flat (`registryName` / `actualRegistryName`), not nested `expected`/`found`.
+
 | Kind | Look |
 | --- | --- |
 | matched | green (hidden if Hide matched) |

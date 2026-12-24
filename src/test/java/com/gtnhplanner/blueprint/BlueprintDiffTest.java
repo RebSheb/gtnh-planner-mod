@@ -125,4 +125,74 @@ class BlueprintDiffTest {
             d.ae2LiveChannelsNote()
                 .contains("note"));
     }
+
+    @Test
+    void httpOkFalseIsEmpty() {
+        assertTrue(
+            BlueprintDiff.parse("{\"ok\":false,\"error\":\"blueprint not found\"}")
+                .empty());
+    }
+
+    @Test
+    void httpOkTrueUnwrapsData() {
+        final BlueprintDiff d = BlueprintDiff.parse(
+            """
+                {
+                  "ok": true,
+                  "data": {
+                    "coordinateSpace": "relative",
+                    "coordinateNote": "world coordinates are used as stored",
+                    "matched": [{ "x": 11, "y": 64, "z": 0, "registryName": "minecraft:stone", "actualRegistryName": "minecraft:stone" }]
+                  }
+                }
+                """);
+        assertFalse(d.relative());
+        assertEquals(
+            new Vec3i(11, 64, 0),
+            d.matched()
+                .get(0));
+        assertEquals(
+            "minecraft:stone",
+            d.matchedHits()
+                .get(0)
+                .expected()
+                .registryName());
+        assertEquals(
+            "minecraft:stone",
+            d.matchedHits()
+                .get(0)
+                .found()
+                .registryName());
+    }
+
+    @Test
+    void legacyRelativeSidecarStillShiftsByOrigin() {
+        final Blueprint b = BlueprintJson.parse("{ \"origin\": { \"x\": 0, \"y\": 64, \"z\": 0, \"dimension\": 0 } }");
+        final BlueprintDiff d = BlueprintDiff.parse("""
+            { "coordinateSpace": "relative", "matched": [{ "x": 11, "y": 0, "z": 0 }] }
+            """);
+        assertTrue(d.relative());
+        assertEquals(
+            new Vec3i(11, 0, 0),
+            d.matched()
+                .get(0));
+        assertEquals(
+            new Vec3i(11, 64, 0),
+            d.worldOf(
+                d.matched()
+                    .get(0),
+                b));
+    }
+
+    @Test
+    void rowCoordinateSpaceWinsOverBlueprintCoordinateSpace() {
+        final BlueprintDiff world = BlueprintDiff.parse("""
+            { "coordinateSpace": "relative", "rowCoordinateSpace": "world", "matched": [{ "x": 11, "y": 64, "z": 0 }] }
+            """);
+        assertFalse(world.relative());
+        final BlueprintDiff rel = BlueprintDiff.parse("""
+            { "coordinateSpace": "world", "rowCoordinateSpace": "relative", "matched": [{ "x": 11, "y": 0, "z": 0 }] }
+            """);
+        assertTrue(rel.relative());
+    }
 }

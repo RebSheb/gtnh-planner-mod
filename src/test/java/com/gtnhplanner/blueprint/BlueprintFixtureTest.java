@@ -2,6 +2,7 @@ package com.gtnhplanner.blueprint;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -158,8 +159,11 @@ class BlueprintFixtureTest {
     }
 
     @Test
-    void oreProcDiffParsesExpectedFoundAndLabel() {
-        final BlueprintDiff d = BlueprintDiff.parse(read("ore_proc_sample.diff.mock.json"));
+    void oreProcDiffIsWorldRowsNotDoubleOffset() {
+        final Blueprint ore = load("ore_proc_sample.blueprint.json");
+        final String raw = read("ore_proc_sample.diff.mock.json");
+        final BlueprintDiff d = BlueprintDiff.parse(raw);
+        assertFalse(d.relative(), "agentbridge rows are already world; coordinateSpace is the blueprint's");
         assertEquals(
             40,
             d.matched()
@@ -185,10 +189,11 @@ class BlueprintFixtureTest {
             d.extraObstacles()
                 .size());
         assertTrue(d.syntheticFixture());
-        assertTrue(d.relative());
         final BlueprintDiff.Hit matched = d.matchedHits()
             .get(0);
-        assertEquals(new Vec3i(11, 0, 0), matched.position());
+        assertEquals(new Vec3i(11, 64, 0), matched.position());
+        assertEquals(new Vec3i(11, 64, 0), d.worldOf(matched.position(), ore));
+        assertNotEquals(new Vec3i(11, 128, 0), d.worldOf(matched.position(), ore));
         assertNotNull(matched.expected());
         assertNotNull(matched.found());
         assertEquals(
@@ -203,8 +208,13 @@ class BlueprintFixtureTest {
             "gtplusplus:blockcasings.2",
             matched.found()
                 .registryName());
+        assertEquals(
+            4,
+            matched.found()
+                .meta());
         final BlueprintDiff.Hit missing = d.missingHits()
             .get(0);
+        assertEquals(new Vec3i(12, 64, 5), missing.position());
         assertNotNull(missing.expected());
         assertNull(missing.found());
         final BlueprintDiff.Hit wrong = d.wrongHits()
@@ -217,11 +227,14 @@ class BlueprintFixtureTest {
             "minecraft:stone",
             wrong.found()
                 .registryName());
-        assertEquals("registryName", wrong.reason());
         assertEquals(DiffTint.WRONG, d.tint(wrong.position()));
         int labelled = 0;
         for (final BlueprintDiff.Hit h : d.placeholderHits()) {
             assertEquals(DiffTint.PLACEHOLDER, d.tint(h.position()));
+            assertEquals(
+                64,
+                h.position()
+                    .y());
             assertNotNull(h.label());
             assertFalse(
                 h.label()
@@ -241,13 +254,29 @@ class BlueprintFixtureTest {
                 d.extraObstacleHits()
                     .get(0)
                     .position()));
-        assertNotNull(
-            d.extraObstacleHits()
-                .get(0)
-                .found());
         assertEquals(
             "minecraft:stone",
             d.extraObstacleHits()
+                .get(0)
+                .expected()
+                .registryName());
+
+        final BlueprintBom.Report withDiff = BlueprintBom.of(ore, d);
+        assertEquals(40, withDiff.matchedSubtracted());
+
+        final BlueprintDiff wrapped = BlueprintDiff.parse("{\"ok\":true,\"data\":" + raw + "}");
+        assertEquals(d.matched(), wrapped.matched());
+        assertEquals(d.wrong(), wrapped.wrong());
+        assertFalse(wrapped.relative());
+        assertEquals(
+            new Vec3i(11, 64, 0),
+            wrapped.worldOf(
+                wrapped.matched()
+                    .get(0),
+                ore));
+        assertEquals(
+            "gtplusplus:blockcasings.2",
+            wrapped.matchedHits()
                 .get(0)
                 .found()
                 .registryName());
@@ -268,7 +297,7 @@ class BlueprintFixtureTest {
 
         final BlueprintDiff diff = BlueprintDiff.parse(read("ore_proc_sample.diff.mock.json"));
         final BlueprintBom.Report withDiff = BlueprintBom.of(ore, diff);
-        assertTrue(withDiff.matchedSubtracted() >= 40);
+        assertEquals(40, withDiff.matchedSubtracted());
         assertEquals(48, sum(withDiff.placeholders()));
         assertTrue(
             needed(withDiff, "gtplusplus:blockcasings.2:4") > remaining(withDiff, "gtplusplus:blockcasings.2:4"));

@@ -14,9 +14,9 @@ import com.google.gson.JsonParser;
 
 /**
  * Optional sidecar {@code <stem>.diff.json}: planned vs built blocks. Missing is fine; the hologram then draws every
- * ghost the same. Aligns with agentbridge-29c8471: {@code placeholders[]} and {@code unloaded[]} are first-class, and
- * optional {@code summary}, {@code syntheticFixture}, {@code ae2LiveChannelsNote} are tolerated. Cell objects may carry
- * {@code expected}/{@code found} specs and {@code label} without failing the parse.
+ * ghost the same. Aligns with agentbridge-474cf22: HTTP {@code {ok,data}} unwraps, {@code coordinateSpace} describes
+ * the blueprint (not the rows), and row {@code x,y,z} is already world unless {@code rowCoordinateSpace} or a legacy
+ * relative sidecar says otherwise. Flat {@code registryName}/{@code actualRegistryName} fill {@link Spec}.
  */
 public record BlueprintDiff(List<Hit> matchedHits, List<Hit> missingHits, List<Hit> wrongHits,
     List<Hit> extraObstacleHits, List<Hit> placeholderHits, List<Hit> unloadedHits, @Nullable String summary,
@@ -107,7 +107,13 @@ public record BlueprintDiff(List<Hit> matchedHits, List<Hit> missingHits, List<H
             return none();
         }
         if (!rootEl.isJsonObject()) return none();
-        final JsonObject o = rootEl.getAsJsonObject();
+        JsonObject o = rootEl.getAsJsonObject();
+        if (o.has("ok") && o.get("ok")
+            .isJsonPrimitive()) {
+            if (!bool(o, "ok")) return none();
+            if (o.has("data") && o.get("data")
+                .isJsonObject()) o = o.getAsJsonObject("data");
+        }
         return new BlueprintDiff(
             hits(o, "matched"),
             hits(o, "missing"),
@@ -193,13 +199,29 @@ public record BlueprintDiff(List<Hit> matchedHits, List<Hit> missingHits, List<H
                 out.add(
                     new Hit(
                         new Vec3i(n(p, "x"), n(p, "y"), n(p, "z")),
-                        spec(p, "expected"),
-                        spec(p, "found"),
+                        expectedSpec(p),
+                        foundSpec(p),
                         text(p, "label"),
                         text(p, "reason")));
             }
         }
         return out;
+    }
+
+    @Nullable
+    private static Spec expectedSpec(final JsonObject p) {
+        final Spec nested = spec(p, "expected");
+        if (nested != null) return nested;
+        final String name = text(p, "registryName");
+        return name == null ? null : new Spec(name, n(p, "meta"));
+    }
+
+    @Nullable
+    private static Spec foundSpec(final JsonObject p) {
+        final Spec nested = spec(p, "found");
+        if (nested != null) return nested;
+        final String name = text(p, "actualRegistryName");
+        return name == null ? null : new Spec(name, n(p, "actualMeta"));
     }
 
     @Nullable
@@ -211,7 +233,7 @@ public record BlueprintDiff(List<Hit> matchedHits, List<Hit> missingHits, List<H
             if (!el.isJsonObject()) return null;
             final JsonObject s = el.getAsJsonObject();
             final String name = text(s, "registryName");
-            return new Spec(name, n(s, "meta"));
+            return name == null && !s.has("meta") ? null : new Spec(name, n(s, "meta"));
         } catch (final RuntimeException e) {
             return null;
         }
@@ -262,7 +284,42 @@ public record BlueprintDiff(List<Hit> matchedHits, List<Hit> missingHits, List<H
     }
 
     private static String space(final JsonObject o) {
+        if (o.has("rowCoordinateSpace") && o.get("rowCoordinateSpace")
+            .isJsonPrimitive()) {
+            return Blueprint.RELATIVE.equalsIgnoreCase(text(o, "rowCoordinateSpace")) ? Blueprint.RELATIVE
+                : Blueprint.WORLD;
+        }
+        if (worldRows(o)) return Blueprint.WORLD;
         final String raw = text(o, "coordinateSpace");
         return Blueprint.RELATIVE.equalsIgnoreCase(raw) ? Blueprint.RELATIVE : Blueprint.WORLD;
+    }
+
+    /**
+     * agentbridge-474cf22: {@code coordinateSpace} is the blueprint's space; row xyz is already world. Detect that
+     * shape so we never add origin a second time.
+     */
+    private static boolean worldRows(final JsonObject o) {
+        if (o.has("coordinateNote") && !o.get("coordinateNote")
+            .isJsonNull()) return true;
+        if (o.has("counts") && o.get("counts")
+            .isJsonObject()) return true;
+        if (o.has("origin") && o.get("origin")
+            .isJsonObject()
+            && o.has("summary")
+            && o.get("summary")
+                .isJsonObject())
+            return true;
+        for (final String key : new String[] { "matched", "missing", "wrong", "placeholders", "unloaded",
+            "extraObstacles" }) {
+            if (!o.has(key) || !o.get(key)
+                .isJsonArray()) continue;
+            for (final JsonElement el : o.getAsJsonArray(key)) {
+                if (!el.isJsonObject()) continue;
+                final JsonObject p = el.getAsJsonObject();
+                if (p.has("actualRegistryName") || p.has("actualMeta") || p.has("actualGtMetaId") || p.has("kind"))
+                    return true;
+            }
+        }
+        return false;
     }
 }

@@ -1,869 +1,1016 @@
 {
   "syntheticFixture": true,
-  "note": "SYNTHETIC mock diff for visual tint testing in gtnh-planner-mod. NOT produced by a live agentbridge server. Positions are blueprint-relative coordinates of samples/ore_proc_sample.blueprint.json.",
+  "note": "SYNTHETIC mock diff matching agentbridge-474cf22 data schema (unwrapped /planner/diff data, world coordinates = origin + local). NOT produced by a live agentbridge server; bucket membership is invented for hologram tint testing in gtnh-planner-mod. extraObstacles kind/id are synthetic assignments.",
+  "schemaVersion": "1.0",
+  "name": "GTNH 2.9 Ore-Proc line (sample)",
   "file": "ore_proc_sample.blueprint.json",
-  "dim": 0,
   "coordinateSpace": "relative",
+  "facing": "SOUTH",
+  "coordinateNote": "relative coordinates are origin + local; world coordinates are used as stored; facing is structure orientation and does not rotate positions",
+  "dim": 0,
+  "origin": {
+    "x": 0,
+    "y": 64,
+    "z": 0,
+    "dimension": 0
+  },
+  "summary": {
+    "matched": 40,
+    "missing": 12,
+    "wrong": 6,
+    "unloaded": 4,
+    "extraObstacles": 2,
+    "placeholders": 6
+  },
   "matched": [
     {
       "x": 11,
-      "y": 0,
+      "y": 64,
       "z": 0,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 12,
-      "y": 0,
+      "y": 64,
       "z": 0,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 13,
-      "y": 0,
+      "y": 64,
       "z": 0,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 10,
-      "y": 0,
+      "y": 64,
       "z": 1,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 11,
-      "y": 0,
+      "y": 64,
       "z": 1,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 12,
-      "y": 0,
+      "y": 64,
       "z": 1,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 13,
-      "y": 0,
+      "y": 64,
       "z": 1,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 14,
-      "y": 0,
+      "y": 64,
       "z": 1,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 10,
-      "y": 0,
+      "y": 64,
       "z": 2,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 11,
-      "y": 0,
+      "y": 64,
       "z": 2,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 12,
-      "y": 0,
+      "y": 64,
       "z": 2,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 13,
-      "y": 0,
+      "y": 64,
       "z": 2,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 14,
-      "y": 0,
+      "y": 64,
       "z": 2,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 10,
-      "y": 0,
+      "y": 64,
       "z": 3,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 11,
-      "y": 0,
+      "y": 64,
       "z": 3,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 12,
-      "y": 0,
+      "y": 64,
       "z": 3,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 13,
-      "y": 0,
+      "y": 64,
       "z": 3,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 14,
-      "y": 0,
+      "y": 64,
       "z": 3,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 4,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      },
-      "found": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)",
+      "actualRegistryName": "miscutils:blockcasings",
+      "actualMeta": 7,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 5,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      },
-      "found": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)",
+      "actualRegistryName": "miscutils:blockcasings",
+      "actualMeta": 7,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 6,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      },
-      "found": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)",
+      "actualRegistryName": "miscutils:blockcasings",
+      "actualMeta": 7,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 7,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      },
-      "found": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)",
+      "actualRegistryName": "miscutils:blockcasings",
+      "actualMeta": 7,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 8,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      },
-      "found": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)",
+      "actualRegistryName": "miscutils:blockcasings",
+      "actualMeta": 7,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 10,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 11,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 12,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 13,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 14,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 16,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 5,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 17,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 5,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 18,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 5,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 19,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 5,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 20,
-      "y": 0,
+      "y": 64,
       "z": 4,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 5,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 4,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      },
-      "found": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)",
+      "actualRegistryName": "miscutils:blockcasings",
+      "actualMeta": 7,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 5,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      },
-      "found": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)",
+      "actualRegistryName": "miscutils:blockcasings",
+      "actualMeta": 7,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 6,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      },
-      "found": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)",
+      "actualRegistryName": "miscutils:blockcasings",
+      "actualMeta": 7,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 7,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      },
-      "found": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)",
+      "actualRegistryName": "miscutils:blockcasings",
+      "actualMeta": 7,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 8,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      },
-      "found": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)",
+      "actualRegistryName": "miscutils:blockcasings",
+      "actualMeta": 7,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 10,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 11,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "gtplusplus:blockcasings.2",
+      "actualMeta": 4,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     }
   ],
   "missing": [
     {
       "x": 12,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)"
     },
     {
       "x": 13,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)"
     },
     {
       "x": 14,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)"
     },
     {
       "x": 16,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)"
     },
     {
       "x": 17,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)"
     },
     {
       "x": 18,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)"
     },
     {
       "x": 19,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)"
     },
     {
       "x": 20,
-      "y": 0,
+      "y": 64,
       "z": 5,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)"
     },
     {
       "x": 4,
-      "y": 0,
+      "y": 64,
       "z": 6,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)"
     },
     {
       "x": 5,
-      "y": 0,
+      "y": 64,
       "z": 6,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)"
     },
     {
       "x": 6,
-      "y": 0,
+      "y": 64,
       "z": 6,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)"
     },
     {
       "x": 7,
-      "y": 0,
+      "y": 64,
       "z": 6,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)"
     }
   ],
   "wrong": [
     {
       "x": 8,
-      "y": 0,
+      "y": 64,
       "z": 6,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      },
-      "found": {
-        "registryName": "minecraft:stone",
-        "meta": 0
-      },
-      "reason": "registryName"
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)",
+      "actualRegistryName": "minecraft:stone",
+      "actualMeta": 0,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 10,
-      "y": 0,
+      "y": 64,
       "z": 6,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "minecraft:stone",
-        "meta": 0
-      },
-      "reason": "registryName"
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "minecraft:stone",
+      "actualMeta": 0,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 11,
-      "y": 0,
+      "y": 64,
       "z": 6,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "minecraft:stone",
-        "meta": 0
-      },
-      "reason": "registryName"
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "minecraft:stone",
+      "actualMeta": 0,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 12,
-      "y": 0,
+      "y": 64,
       "z": 6,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 4
-      },
-      "found": {
-        "registryName": "minecraft:stone",
-        "meta": 0
-      },
-      "reason": "registryName"
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 4,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Wash Plant Casing (OWP)",
+      "actualRegistryName": "minecraft:stone",
+      "actualMeta": 0,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 14,
-      "y": 1,
+      "y": 65,
       "z": 15,
-      "expected": {
-        "registryName": "gregtech:gt.blockcasings5",
-        "meta": 0
-      },
-      "found": {
-        "registryName": "gregtech:gt.blockcasings5",
-        "meta": 2
-      },
-      "reason": "meta"
+      "registryName": "gregtech:gt.blockcasings5",
+      "meta": 0,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Heating Coil (Tiered T1–T8) (LTR)",
+      "actualRegistryName": "gregtech:gt.blockcasings5",
+      "actualMeta": 2,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     },
     {
       "x": 13,
-      "y": 1,
+      "y": 65,
       "z": 16,
-      "expected": {
-        "registryName": "gregtech:gt.blockcasings5",
-        "meta": 0
-      },
-      "found": {
-        "registryName": "gregtech:gt.blockcasings5",
-        "meta": 2
-      },
-      "reason": "meta"
-    }
-  ],
-  "placeholders": [
-    {
-      "x": 5,
-      "y": 0,
-      "z": 9,
-      "expected": {
-        "registryName": "unverified:power_eu",
-        "meta": 0
-      },
-      "found": {
-        "registryName": "gregtech:gt.blockmachines",
-        "meta": 0
-      },
-      "label": "Power Branch (North)"
-    },
-    {
-      "x": 12,
-      "y": 0,
-      "z": 9,
-      "expected": {
-        "registryName": "unverified:power_eu",
-        "meta": 0
-      },
-      "found": {
-        "registryName": "gregtech:gt.blockmachines",
-        "meta": 0
-      },
-      "label": "Power Branch (North)"
-    },
-    {
-      "x": 18,
-      "y": 0,
-      "z": 9,
-      "expected": {
-        "registryName": "unverified:power_eu",
-        "meta": 0
-      },
-      "found": {
-        "registryName": "gregtech:gt.blockmachines",
-        "meta": 0
-      },
-      "label": "Power Branch (North)"
-    },
-    {
-      "x": 5,
-      "y": 0,
-      "z": 10,
-      "expected": {
-        "registryName": "unverified:power_eu",
-        "meta": 0
-      },
-      "found": {
-        "registryName": "gregtech:gt.blockmachines",
-        "meta": 0
-      },
-      "label": "Power Branch (North)"
-    },
-    {
-      "x": 12,
-      "y": 0,
-      "z": 10,
-      "expected": {
-        "registryName": "unverified:power_eu",
-        "meta": 0
-      },
-      "found": {
-        "registryName": "gregtech:gt.blockmachines",
-        "meta": 0
-      },
-      "label": "Power Branch (North)"
-    },
-    {
-      "x": 18,
-      "y": 0,
-      "z": 10,
-      "expected": {
-        "registryName": "unverified:power_eu",
-        "meta": 0
-      },
-      "found": {
-        "registryName": "gregtech:gt.blockmachines",
-        "meta": 0
-      },
-      "label": "Power Branch (North)"
+      "registryName": "gregtech:gt.blockcasings5",
+      "meta": 0,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Heating Coil (Tiered T1–T8) (LTR)",
+      "actualRegistryName": "gregtech:gt.blockcasings5",
+      "actualMeta": 2,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
     }
   ],
   "unloaded": [
     {
       "x": 18,
-      "y": 0,
+      "y": 64,
       "z": 6,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)",
+      "reason": "unloaded"
     },
     {
       "x": 19,
-      "y": 0,
+      "y": 64,
       "z": 6,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)",
+      "reason": "unloaded"
     },
     {
       "x": 20,
-      "y": 0,
+      "y": 64,
       "z": 6,
-      "expected": {
-        "registryName": "gtplusplus:blockcasings.2",
-        "meta": 5
-      }
+      "registryName": "gtplusplus:blockcasings.2",
+      "meta": 5,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Industrial Sieve Casing (SIFTER)",
+      "reason": "unloaded"
     },
     {
       "x": 4,
-      "y": 0,
+      "y": 64,
       "z": 7,
-      "expected": {
-        "registryName": "miscutils:blockcasings",
-        "meta": 7
-      }
+      "registryName": "miscutils:blockcasings",
+      "meta": 7,
+      "gtMetaId": null,
+      "hatch": false,
+      "label": "Maceration Stack Casing (IMS T2)",
+      "reason": "unloaded"
     }
   ],
   "extraObstacles": [
     {
       "x": 3,
-      "y": 3,
+      "y": 67,
       "z": 11,
-      "found": {
-        "registryName": "minecraft:stone",
-        "meta": 0
-      }
+      "kind": "ae2_path",
+      "id": "edge-ore_subnet-ep_3_1_13",
+      "registryName": "minecraft:stone",
+      "meta": 0
     },
     {
       "x": 4,
-      "y": 3,
+      "y": 67,
       "z": 11,
-      "found": {
-        "registryName": "minecraft:stone",
-        "meta": 0
-      }
+      "kind": "ae2_path",
+      "id": "edge-ore_subnet-ep_3_1_13",
+      "registryName": "minecraft:stone",
+      "meta": 0
     }
-  ]
+  ],
+  "placeholders": [
+    {
+      "x": 5,
+      "y": 64,
+      "z": 9,
+      "registryName": "unverified:power_eu",
+      "meta": 0,
+      "gtMetaId": null,
+      "hatch": false,
+      "placeholder": true,
+      "label": "Power Branch (North)",
+      "actualRegistryName": "gregtech:gt.blockmachines",
+      "actualMeta": 0,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
+    },
+    {
+      "x": 12,
+      "y": 64,
+      "z": 9,
+      "registryName": "unverified:power_eu",
+      "meta": 0,
+      "gtMetaId": null,
+      "hatch": false,
+      "placeholder": true,
+      "label": "Power Branch (North)",
+      "actualRegistryName": "gregtech:gt.blockmachines",
+      "actualMeta": 0,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
+    },
+    {
+      "x": 18,
+      "y": 64,
+      "z": 9,
+      "registryName": "unverified:power_eu",
+      "meta": 0,
+      "gtMetaId": null,
+      "hatch": false,
+      "placeholder": true,
+      "label": "Power Branch (North)",
+      "actualRegistryName": "gregtech:gt.blockmachines",
+      "actualMeta": 0,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
+    },
+    {
+      "x": 5,
+      "y": 64,
+      "z": 10,
+      "registryName": "unverified:power_eu",
+      "meta": 0,
+      "gtMetaId": null,
+      "hatch": false,
+      "placeholder": true,
+      "label": "Power Branch (North)",
+      "actualRegistryName": "gregtech:gt.blockmachines",
+      "actualMeta": 0,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
+    },
+    {
+      "x": 12,
+      "y": 64,
+      "z": 10,
+      "registryName": "unverified:power_eu",
+      "meta": 0,
+      "gtMetaId": null,
+      "hatch": false,
+      "placeholder": true,
+      "label": "Power Branch (North)",
+      "actualRegistryName": "gregtech:gt.blockmachines",
+      "actualMeta": 0,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
+    },
+    {
+      "x": 18,
+      "y": 64,
+      "z": 10,
+      "registryName": "unverified:power_eu",
+      "meta": 0,
+      "gtMetaId": null,
+      "hatch": false,
+      "placeholder": true,
+      "label": "Power Branch (North)",
+      "actualRegistryName": "gregtech:gt.blockmachines",
+      "actualMeta": 0,
+      "actualGtMetaId": null,
+      "actualFacing": null,
+      "actualFormed": null
+    }
+  ],
+  "counts": {
+    "matched": 40,
+    "missing": 12,
+    "wrong": 6,
+    "unloaded": 4,
+    "extraObstacles": 2,
+    "placeholders": 6
+  },
+  "maxEntries": 4096,
+  "truncated": false,
+  "ae2LiveChannelsNote": "AE2 public API does not expose per-node live channel counts (channelsUsed is null)"
 }
