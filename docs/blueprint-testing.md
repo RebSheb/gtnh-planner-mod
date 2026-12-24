@@ -81,6 +81,8 @@ Use world coordinates (origin + local) for each cell.
 3. `/gtnhbp reload` or `diff`. Grey dashed ≠ red. Violet ≠ missing cyan.
 4. `agentbridge_client.py pull-diff` (elsewhere) writes that sidecar; `/gtnhbp reload` picks it up without clearing `/gtnhbp slice`.
 
+Headless fixtures under `src/test/resources/blueprint/`: ore-proc (48 placeholders) and vacuum-nuke (**2** placeholders — coolant chest + ME interface stubs). Nuclear Reactor is `IC2:blockGenerator` meta 5 and the six chambers are `IC2:blockReactorChamber` meta 0 (uppercase `IC2:`).
+
 ## Troubleshooting
 
 - Nothing in the world: gear **Blueprints** off, wrong dimension, or slice Y filtering every ghost (`/gtnhbp slice all`).

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "meta": {
     "name": "GTNH 2.9 Vacuum Nuke starter (sample)",
-    "description": "Starter Vacuum Nuke: one Nuclear Reactor with 6 Reactor Chambers (3x3x3 hollow cross) and one Vacuum Freezer (3x3x3) that re-cools the 14 coolant cells. PLACEHOLDER layout and origin (0, 64, 0), dimension 0. IC2 reactor/chamber registry names are unverified (placeholder). Coolant-loop chests and the AE2 interface are placeholder stubs at unverified positions.",
+    "description": "Starter Vacuum Nuke: one Nuclear Reactor with 6 Reactor Chambers (3x3x3 hollow cross) and one Vacuum Freezer (3x3x3) that re-cools the 14 coolant cells. PLACEHOLDER layout and origin (0, 64, 0), dimension 0. IC2 reactor/chamber ids verified (IC2:blockGenerator meta 5, IC2:blockReactorChamber meta 0). Coolant-loop chests and the AE2 interface are placeholder stubs at unverified positions.",
     "gtnhVersion": "2.9",
     "source": "vacuum-nukes-notes.md + vac-nuke-refine.md; GT5-Unofficial 5.09.54.133 MTEVacuumFreezer.java"
   },
@@ -19,8 +19,8 @@
       "id": "reactor",
       "label": "Nuclear Reactor + 6 Reactor Chambers",
       "kind": "other",
-      "registryName": "unverified:ic2_nuclear_reactor",
-      "meta": 0,
+      "registryName": "IC2:blockGenerator",
+      "meta": 5,
       "position": {
         "x": 2,
         "y": 1,
@@ -141,78 +141,71 @@
       "x": 2,
       "y": 1,
       "z": 2,
-      "registryName": "unverified:ic2_nuclear_reactor",
-      "meta": 0,
+      "registryName": "IC2:blockGenerator",
+      "meta": 5,
       "category": "controller",
       "nodeId": "reactor",
-      "label": "Nuclear Reactor (core)",
-      "placeholder": true
+      "label": "Nuclear Reactor (core)"
     },
     {
       "x": 2,
       "y": 2,
       "z": 2,
-      "registryName": "unverified:ic2_reactor_chamber",
+      "registryName": "IC2:blockReactorChamber",
       "meta": 0,
       "category": "structure",
       "nodeId": "reactor",
-      "label": "Reactor Chamber 1",
-      "placeholder": true
+      "label": "Reactor Chamber 1"
     },
     {
       "x": 2,
       "y": 0,
       "z": 2,
-      "registryName": "unverified:ic2_reactor_chamber",
+      "registryName": "IC2:blockReactorChamber",
       "meta": 0,
       "category": "structure",
       "nodeId": "reactor",
-      "label": "Reactor Chamber 2",
-      "placeholder": true
+      "label": "Reactor Chamber 2"
     },
     {
       "x": 1,
       "y": 1,
       "z": 2,
-      "registryName": "unverified:ic2_reactor_chamber",
+      "registryName": "IC2:blockReactorChamber",
       "meta": 0,
       "category": "structure",
       "nodeId": "reactor",
-      "label": "Reactor Chamber 3",
-      "placeholder": true
+      "label": "Reactor Chamber 3"
     },
     {
       "x": 3,
       "y": 1,
       "z": 2,
-      "registryName": "unverified:ic2_reactor_chamber",
+      "registryName": "IC2:blockReactorChamber",
       "meta": 0,
       "category": "structure",
       "nodeId": "reactor",
-      "label": "Reactor Chamber 4",
-      "placeholder": true
+      "label": "Reactor Chamber 4"
     },
     {
       "x": 2,
       "y": 1,
       "z": 1,
-      "registryName": "unverified:ic2_reactor_chamber",
+      "registryName": "IC2:blockReactorChamber",
       "meta": 0,
       "category": "structure",
       "nodeId": "reactor",
-      "label": "Reactor Chamber 5",
-      "placeholder": true
+      "label": "Reactor Chamber 5"
     },
     {
       "x": 2,
       "y": 1,
       "z": 3,
-      "registryName": "unverified:ic2_reactor_chamber",
+      "registryName": "IC2:blockReactorChamber",
       "meta": 0,
       "category": "structure",
       "nodeId": "reactor",
-      "label": "Reactor Chamber 6",
-      "placeholder": true
+      "label": "Reactor Chamber 6"
     },
     {
       "x": 7,
@@ -582,7 +575,7 @@
     {
       "kind": "unverified_registry",
       "severity": "warning",
-      "message": "IC2 Nuclear Reactor / Reactor Chamber registry names were not verified from upstream source; coolant chest and ME Interface stubs are placeholder positions. See blocks[].placeholder.",
+      "message": "Coolant chest and ME Interface stubs are placeholder blocks at placeholder positions. See blocks[].placeholder.",
       "source": "sample"
     },
     {

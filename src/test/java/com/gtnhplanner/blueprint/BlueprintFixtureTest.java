@@ -144,8 +144,12 @@ class BlueprintFixtureTest {
             1,
             b.ae2Edges()
                 .size());
-        assertEquals(9, placeholders(b));
+        assertEquals(2, placeholders(b));
         assertEquals(21, count(b, "gregtech:gt.blockcasings2", 1));
+        assertEquals(1, count(b, "IC2:blockGenerator", 5));
+        assertEquals(6, count(b, "IC2:blockReactorChamber", 0));
+        assertEquals(0, count(b, "ic2:blockGenerator", 5));
+        assertEquals(0, count(b, "IC2:blockGenerator", 0));
         final Block first = b.blocks()
             .get(0);
         assertEquals(new Vec3i(first.x(), 64 + first.y(), first.z()), b.world(first.position()));
@@ -154,8 +158,11 @@ class BlueprintFixtureTest {
             35,
             again.blocks()
                 .size());
-        assertEquals(9, placeholders(again));
+        assertEquals(2, placeholders(again));
         assertEquals(21, count(again, "gregtech:gt.blockcasings2", 1));
+        assertEquals(1, count(again, "IC2:blockGenerator", 5));
+        assertEquals(6, count(again, "IC2:blockReactorChamber", 0));
+        assertEquals(0, count(again, "ic2:blockReactorChamber", 0));
     }
 
     @Test
@@ -304,8 +311,10 @@ class BlueprintFixtureTest {
 
         final Blueprint nuke = load("vacuum_nuke_sample.blueprint.json");
         final BlueprintBom.Report nukeBom = BlueprintBom.of(nuke, BlueprintDiff.none());
-        assertEquals(9, sum(nukeBom.placeholders()));
+        assertEquals(2, sum(nukeBom.placeholders()));
         assertEquals(21, needed(nukeBom, "gregtech:gt.blockcasings2:1"));
+        assertEquals(1, needed(nukeBom, "IC2:blockGenerator:5"));
+        assertEquals(6, needed(nukeBom, "IC2:blockReactorChamber"));
         assertNull(line(nukeBom, "gregtech:gt.blockcasings2"));
     }
 
