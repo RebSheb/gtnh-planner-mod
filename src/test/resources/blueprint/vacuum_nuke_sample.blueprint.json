@@ -1,0 +1,659 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "name": "GTNH 2.9 Vacuum Nuke starter (sample)",
+    "description": "Starter Vacuum Nuke: one Nuclear Reactor with 6 Reactor Chambers (3x3x3 hollow cross) and one Vacuum Freezer (3x3x3) that re-cools the 14 coolant cells. PLACEHOLDER layout and origin (0, 64, 0), dimension 0. IC2 reactor/chamber ids verified (IC2:blockGenerator meta 5, IC2:blockReactorChamber meta 0). Coolant-loop chests and the AE2 interface are placeholder stubs at unverified positions.",
+    "gtnhVersion": "2.9",
+    "source": "vacuum-nukes-notes.md + vac-nuke-refine.md; GT5-Unofficial 5.09.54.133 MTEVacuumFreezer.java"
+  },
+  "origin": {
+    "x": 0,
+    "y": 64,
+    "z": 0,
+    "dimension": 0
+  },
+  "facing": "NORTH",
+  "coordinateSpace": "relative",
+  "nodes": [
+    {
+      "id": "reactor",
+      "label": "Nuclear Reactor + 6 Reactor Chambers",
+      "kind": "other",
+      "registryName": "IC2:blockGenerator",
+      "meta": 5,
+      "position": {
+        "x": 2,
+        "y": 1,
+        "z": 2
+      },
+      "facing": "NORTH",
+      "size": {
+        "w": 3,
+        "h": 3,
+        "d": 3
+      }
+    },
+    {
+      "id": "vacuum_freezer",
+      "label": "Vacuum Freezer",
+      "kind": "gt_multiblock",
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "position": {
+        "x": 8,
+        "y": 1,
+        "z": 1
+      },
+      "facing": "NORTH",
+      "gtMetaId": 1002,
+      "tier": "MV",
+      "size": {
+        "w": 3,
+        "h": 3,
+        "d": 3
+      }
+    },
+    {
+      "id": "coolant_chest",
+      "label": "Coolant buffer chest (stub)",
+      "kind": "chest",
+      "registryName": "minecraft:chest",
+      "meta": 0,
+      "position": {
+        "x": 2,
+        "y": 1,
+        "z": 5
+      },
+      "facing": "NORTH"
+    },
+    {
+      "id": "coolant_interface",
+      "label": "ME Interface (stub)",
+      "kind": "ae2_device",
+      "registryName": "appliedenergistics2:tile.BlockCableBus",
+      "meta": 0,
+      "position": {
+        "x": 4,
+        "y": 1,
+        "z": 5
+      },
+      "facing": "NORTH"
+    }
+  ],
+  "hatches": [
+    {
+      "id": "vf_energy",
+      "nodeId": "vacuum_freezer",
+      "role": "energy_hatch",
+      "position": {
+        "x": 7,
+        "y": 1,
+        "z": 1
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "tier": "MV",
+      "label": "Energy Hatch (MV+)"
+    },
+    {
+      "id": "vf_maintenance",
+      "nodeId": "vacuum_freezer",
+      "role": "maintenance_hatch",
+      "position": {
+        "x": 9,
+        "y": 1,
+        "z": 1
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 90,
+      "label": "Maintenance Hatch"
+    },
+    {
+      "id": "vf_input",
+      "nodeId": "vacuum_freezer",
+      "role": "input_bus",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": 1
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "label": "Input Bus (damaged coolant cells)"
+    },
+    {
+      "id": "vf_output",
+      "nodeId": "vacuum_freezer",
+      "role": "output_bus",
+      "position": {
+        "x": 9,
+        "y": 0,
+        "z": 1
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "label": "Output Bus (recooled coolant cells)"
+    }
+  ],
+  "blocks": [
+    {
+      "x": 2,
+      "y": 1,
+      "z": 2,
+      "registryName": "IC2:blockGenerator",
+      "meta": 5,
+      "category": "controller",
+      "nodeId": "reactor",
+      "label": "Nuclear Reactor (core)"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 2,
+      "registryName": "IC2:blockReactorChamber",
+      "meta": 0,
+      "category": "structure",
+      "nodeId": "reactor",
+      "label": "Reactor Chamber 1"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 2,
+      "registryName": "IC2:blockReactorChamber",
+      "meta": 0,
+      "category": "structure",
+      "nodeId": "reactor",
+      "label": "Reactor Chamber 2"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 2,
+      "registryName": "IC2:blockReactorChamber",
+      "meta": 0,
+      "category": "structure",
+      "nodeId": "reactor",
+      "label": "Reactor Chamber 3"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "z": 2,
+      "registryName": "IC2:blockReactorChamber",
+      "meta": 0,
+      "category": "structure",
+      "nodeId": "reactor",
+      "label": "Reactor Chamber 4"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 1,
+      "registryName": "IC2:blockReactorChamber",
+      "meta": 0,
+      "category": "structure",
+      "nodeId": "reactor",
+      "label": "Reactor Chamber 5"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 3,
+      "registryName": "IC2:blockReactorChamber",
+      "meta": 0,
+      "category": "structure",
+      "nodeId": "reactor",
+      "label": "Reactor Chamber 6"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 1,
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "category": "hatch",
+      "nodeId": "vacuum_freezer",
+      "hatchId": "vf_input",
+      "label": "Input Bus (damaged coolant cells)"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 2,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 3,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 1,
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "category": "hatch",
+      "nodeId": "vacuum_freezer",
+      "hatchId": "vf_energy",
+      "label": "Energy Hatch (MV+)"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 2,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 3,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 1,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 2,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 3,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 1,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 2,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 3,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 1,
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "category": "controller",
+      "nodeId": "vacuum_freezer",
+      "label": "Vacuum Freezer Controller",
+      "gtMetaId": 1002
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 3,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 1,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 2,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 3,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 1,
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "category": "hatch",
+      "nodeId": "vacuum_freezer",
+      "hatchId": "vf_output",
+      "label": "Output Bus (recooled coolant cells)"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 2,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 3,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "z": 1,
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "category": "hatch",
+      "nodeId": "vacuum_freezer",
+      "hatchId": "vf_maintenance",
+      "label": "Maintenance Hatch",
+      "gtMetaId": 90
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "z": 2,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "z": 3,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "z": 1,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "z": 2,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "z": 3,
+      "registryName": "gregtech:gt.blockcasings2",
+      "meta": 1,
+      "category": "casing",
+      "nodeId": "vacuum_freezer",
+      "label": "Frost Proof Machine Casing"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 5,
+      "registryName": "minecraft:chest",
+      "meta": 0,
+      "category": "storage",
+      "nodeId": "coolant_chest",
+      "label": "Coolant buffer chest (stub, placeholder position)",
+      "placeholder": true
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 5,
+      "registryName": "appliedenergistics2:tile.BlockCableBus",
+      "meta": 0,
+      "category": "ae2_part",
+      "nodeId": "coolant_interface",
+      "label": "ME Interface for fuel/coolant supply (stub, placeholder position)",
+      "placeholder": true
+    }
+  ],
+  "subnets": [
+    {
+      "id": "coolant_net",
+      "name": "Coolant loop AE2 (stub)",
+      "cableColor": "fluix",
+      "controllerBlocks": [],
+      "purpose": "Stub: supplies fuel rods / coolant cells to the reactor automation."
+    }
+  ],
+  "ae2Endpoints": [
+    {
+      "id": "coolant_interface_ep",
+      "nodeId": "coolant_interface",
+      "position": {
+        "x": 4,
+        "y": 1,
+        "z": 5
+      },
+      "subnetId": "coolant_net",
+      "cableColor": "fluix",
+      "channels": 1,
+      "role": "interface",
+      "label": "ME Interface stub"
+    },
+    {
+      "id": "coolant_uplink",
+      "position": {
+        "x": 6,
+        "y": 1,
+        "z": 5
+      },
+      "subnetId": "coolant_net",
+      "cableColor": "fluix",
+      "channels": 0,
+      "role": "device",
+      "label": "Stub uplink toward base ME (placeholder)"
+    }
+  ],
+  "ae2Edges": [
+    {
+      "id": "edge-coolant_net-coolant_uplink",
+      "subnetId": "coolant_net",
+      "cableColor": "fluix",
+      "cableType": "smart",
+      "fromEndpointId": "coolant_uplink",
+      "toEndpointId": "coolant_interface_ep",
+      "path": [
+        [
+          6,
+          1,
+          5
+        ],
+        [
+          5,
+          1,
+          5
+        ],
+        [
+          4,
+          1,
+          5
+        ]
+      ],
+      "channelsUsed": 0,
+      "peakChannels": 0,
+      "capacity": 8,
+      "warnings": []
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "placeholder_origin",
+      "severity": "info",
+      "message": "origin (0, 64, 0) dimension 0 and the whole layout are PLACEHOLDERS, not a surveyed base.",
+      "source": "sample"
+    },
+    {
+      "kind": "unverified_registry",
+      "severity": "warning",
+      "message": "Coolant chest and ME Interface stubs are placeholder blocks at placeholder positions. See blocks[].placeholder.",
+      "source": "sample"
+    },
+    {
+      "kind": "reactor_shape",
+      "severity": "info",
+      "message": "Reactor: 3x3x3 hollow cross, core at (2,1,2) with chambers on all 6 orthogonal sides; corners and edges stay air. Chambers cannot wallshare with another reactor.",
+      "positions": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      "source": "sample"
+    },
+    {
+      "kind": "vf_hatches",
+      "severity": "info",
+      "message": "Vacuum Freezer hatch seats are ASSUMED (any casing accepts hatches per tooltip); energy hatch MV+ per designs 1-4. Energy/input/output hatch MetaTileEntity ids are tier-dependent and left empty.",
+      "positions": [
+        [
+          7,
+          1,
+          1
+        ],
+        [
+          9,
+          1,
+          1
+        ],
+        [
+          7,
+          0,
+          1
+        ],
+        [
+          9,
+          0,
+          1
+        ]
+      ],
+      "source": "sample"
+    },
+    {
+      "kind": "reactor_sync",
+      "severity": "info",
+      "message": "Non-SFM 100% uptime designs need synchronizeIC2Reactors=true in config/hodgepodge.cfg.",
+      "source": "sample"
+    }
+  ]
+}

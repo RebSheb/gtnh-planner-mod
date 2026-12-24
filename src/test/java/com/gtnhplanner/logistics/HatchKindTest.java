@@ -6,7 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-/** A pipe hatch is an item bus or a fluid hatch; energy and the like are left out. */
+import com.gtnhplanner.blueprint.HatchRole;
+
+/** A pipe hatch is an item bus or a fluid hatch; energy, ME and the like are classified but not piped. */
 class HatchKindTest {
 
     @Test
@@ -27,15 +29,30 @@ class HatchKindTest {
         assertFalse(HatchKind.matches("MTEHatchEnergy", true, false));
         assertFalse(HatchKind.matches("MTEHatchInputBattery", true, false));
         assertFalse(HatchKind.matches("MTEHatchMaintenance", false, false));
+        assertFalse(HatchKind.matches("MTEHatchInputBusME", false, false));
+        assertFalse(HatchKind.matches("MTEHatchOutputME", true, true));
     }
 
     @Test
     void tooltipNamesPickAPipeHatch() {
-        assertEquals(1, HatchKind.kindsIn("GT5U.MBTT.InputHatch"));
-        assertEquals(2, HatchKind.kindsIn("Output Hatch"));
-        assertEquals(4, HatchKind.kindsIn("Input Bus"));
-        assertEquals(0, HatchKind.kindsIn("Energy Hatch"));
+        assertEquals(HatchKind.FLUID_IN, HatchKind.kindsIn("GT5U.MBTT.InputHatch"));
+        assertEquals(HatchKind.FLUID_OUT, HatchKind.kindsIn("Output Hatch"));
+        assertEquals(HatchKind.ITEM_IN, HatchKind.kindsIn("Input Bus"));
+        assertEquals(HatchKind.ENERGY, HatchKind.kindsIn("Energy Hatch"));
         assertEquals(0, HatchKind.kindsIn("Heating Coil"));
-        assertEquals(1 | 2 | 4, HatchKind.kindsIn("of type Input Hatch or Output Hatch or Input Bus"));
+        assertEquals(
+            HatchKind.FLUID_IN | HatchKind.FLUID_OUT | HatchKind.ITEM_IN,
+            HatchKind.kindsIn("of type Input Hatch or Output Hatch or Input Bus"));
+    }
+
+    @Test
+    void extraRolesAreNamed() {
+        assertEquals(HatchKind.DYNAMO, HatchKind.kindsIn("Dynamo Hatch"));
+        assertEquals(HatchKind.MAINTENANCE, HatchKind.kindsIn("Maintenance Hatch"));
+        assertEquals(HatchKind.MUFFLER, HatchKind.kindsIn("Muffler Hatch"));
+        assertEquals(HatchKind.ITEM_IN | HatchKind.ME_ITEM_IN, HatchKind.kindsIn("ME Input Bus"));
+        assertEquals(HatchKind.FLUID_OUT | HatchKind.ME_FLUID_OUT, HatchKind.kindsIn("ME Output Hatch"));
+        assertEquals(HatchRole.ENERGY, HatchKind.roleOf("MTEHatchEnergy"));
+        assertEquals(HatchRole.ME_ITEM_IN, HatchKind.roleOf("MTEHatchInputBusME"));
     }
 }

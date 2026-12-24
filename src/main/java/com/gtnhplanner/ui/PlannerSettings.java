@@ -203,6 +203,36 @@ public final class PlannerSettings {
         set("world.sharedPipes", on);
     }
 
+    /**
+     * Optional blueprint hologram in the world (file drop under {@code config/gtnhplanner/blueprints/}). Off until
+     * turned on, so the plan overlay is unchanged.
+     */
+    public static boolean blueprints() {
+        return bool("world.blueprints", false);
+    }
+
+    public static void setBlueprints(final boolean on) {
+        set("world.blueprints", on);
+    }
+
+    /** When a diff sidecar is present, skip drawing blocks that already match the world. */
+    public static boolean blueprintHideMatched() {
+        return bool("world.blueprintHideMatched", true);
+    }
+
+    public static void setBlueprintHideMatched(final boolean on) {
+        set("world.blueprintHideMatched", on);
+    }
+
+    /** Compact colour legend for blueprint diffs and AE2 cable styles. On when Blueprints are on. */
+    public static boolean blueprintLegend() {
+        return bool("world.blueprintLegend", true);
+    }
+
+    public static void setBlueprintLegend(final boolean on) {
+        set("world.blueprintLegend", on);
+    }
+
     /** The plan overlaid on the world: its placed cards over their blocks, with their wires. */
     public static boolean arLens() {
         return bool("world.ar", true);

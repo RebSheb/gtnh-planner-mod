@@ -1,0 +1,2410 @@
+{
+  "format": "planner-core tiles sidecar v1",
+  "blueprint": "GTNH 2.9 Ore-Proc line (sample)",
+  "schematicOffset": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "origin": {
+    "x": 0,
+    "y": 64,
+    "z": 0,
+    "dimension": 0
+  },
+  "note": "Coordinates x/y/z are schematic-local (blueprint-relative minus schematicOffset). GregTech machines need their MetaTileEntity id (gtMetaId / nbt.mID) applied after placement.",
+  "tiles": [
+    {
+      "x": 4,
+      "y": 0,
+      "z": 8,
+      "blueprint": {
+        "x": 4,
+        "y": 0,
+        "z": 8
+      },
+      "world": {
+        "x": 4,
+        "y": 64,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 90,
+      "nbt": {
+        "mID": 90
+      },
+      "hatchId": "ims_mt",
+      "role": "maintenance_hatch",
+      "tier": "GT Maintenance Hatch"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 8,
+      "blueprint": {
+        "x": 5,
+        "y": 0,
+        "z": 8
+      },
+      "world": {
+        "x": 5,
+        "y": 64,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "ims_en",
+      "role": "energy_hatch",
+      "tier": "IV/LuV Regular Energy Hatch"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 8,
+      "blueprint": {
+        "x": 6,
+        "y": 0,
+        "z": 8
+      },
+      "world": {
+        "x": 6,
+        "y": 64,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 15539,
+      "nbt": {
+        "mID": 15539
+      },
+      "nodeId": "ims",
+      "facing": "SOUTH"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 8,
+      "blueprint": {
+        "x": 8,
+        "y": 0,
+        "z": 8
+      },
+      "world": {
+        "x": 8,
+        "y": 64,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "ims_muf",
+      "role": "muffler_hatch",
+      "tier": "GT Muffler Hatch (400 gibbl/s)"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 8,
+      "blueprint": {
+        "x": 11,
+        "y": 0,
+        "z": 8
+      },
+      "world": {
+        "x": 11,
+        "y": 64,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 90,
+      "nbt": {
+        "mID": 90
+      },
+      "hatchId": "owp_mt",
+      "role": "maintenance_hatch",
+      "tier": "GT Maintenance Hatch"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 8,
+      "blueprint": {
+        "x": 12,
+        "y": 0,
+        "z": 8
+      },
+      "world": {
+        "x": 12,
+        "y": 64,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "owp_en",
+      "role": "energy_hatch",
+      "tier": "IV/LuV Regular Energy Hatch"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 8,
+      "blueprint": {
+        "x": 13,
+        "y": 0,
+        "z": 8
+      },
+      "world": {
+        "x": 13,
+        "y": 64,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "owp_muf",
+      "role": "muffler_hatch",
+      "tier": "GT Muffler Hatch (100 gibbl/s)"
+    },
+    {
+      "x": 16,
+      "y": 0,
+      "z": 8,
+      "blueprint": {
+        "x": 16,
+        "y": 0,
+        "z": 8
+      },
+      "world": {
+        "x": 16,
+        "y": 64,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 90,
+      "nbt": {
+        "mID": 90
+      },
+      "hatchId": "sifter_mt",
+      "role": "maintenance_hatch",
+      "tier": "GT Maintenance Hatch"
+    },
+    {
+      "x": 18,
+      "y": 0,
+      "z": 8,
+      "blueprint": {
+        "x": 18,
+        "y": 0,
+        "z": 8
+      },
+      "world": {
+        "x": 18,
+        "y": 64,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "sifter_en",
+      "role": "energy_hatch",
+      "tier": "IV/LuV Regular Energy Hatch"
+    },
+    {
+      "x": 20,
+      "y": 0,
+      "z": 8,
+      "blueprint": {
+        "x": 20,
+        "y": 0,
+        "z": 8
+      },
+      "world": {
+        "x": 20,
+        "y": 64,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "sifter_muf",
+      "role": "muffler_hatch",
+      "tier": "GT Muffler Hatch"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 1,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 1,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 90,
+      "nbt": {
+        "mID": 90
+      },
+      "hatchId": "icb_hg_mt",
+      "role": "maintenance_hatch",
+      "tier": "GT Maintenance Hatch"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 2,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 2,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "icb_hg_en",
+      "role": "energy_hatch",
+      "tier": "IV/LuV Regular Energy Hatch"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 3,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 3,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "icb_hg_muf",
+      "role": "muffler_hatch",
+      "tier": "GT Muffler Hatch"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 7,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 7,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 90,
+      "nbt": {
+        "mID": 90
+      },
+      "hatchId": "icb_ps_mt",
+      "role": "maintenance_hatch",
+      "tier": "GT Maintenance Hatch"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 8,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 8,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "icb_ps_en",
+      "role": "energy_hatch",
+      "tier": "IV/LuV Regular Energy Hatch"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 9,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 9,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "icb_ps_muf",
+      "role": "muffler_hatch",
+      "tier": "GT Muffler Hatch"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 13,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 13,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 90,
+      "nbt": {
+        "mID": 90
+      },
+      "hatchId": "ltr_mt",
+      "role": "maintenance_hatch",
+      "tier": "GT Maintenance Hatch"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 14,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 14,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 15538,
+      "nbt": {
+        "mID": 15538
+      },
+      "nodeId": "ltr",
+      "facing": "NORTH"
+    },
+    {
+      "x": 15,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 15,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 15,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "ltr_en",
+      "role": "energy_hatch",
+      "tier": "IV/LuV Regular Energy Hatch"
+    },
+    {
+      "x": 19,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 19,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 19,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 90,
+      "nbt": {
+        "mID": 90
+      },
+      "hatchId": "cent_mt",
+      "role": "maintenance_hatch",
+      "tier": "GT Maintenance Hatch"
+    },
+    {
+      "x": 20,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 20,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 20,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "cent_en",
+      "role": "energy_hatch",
+      "tier": "IV/LuV Regular Energy Hatch"
+    },
+    {
+      "x": 21,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 21,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 21,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "cent_muf",
+      "role": "muffler_hatch",
+      "tier": "GT Muffler Hatch"
+    },
+    {
+      "x": 25,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 25,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 25,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "elec_in",
+      "role": "input_bus",
+      "tier": "GT Input Bus (+ OreDict Cover)"
+    },
+    {
+      "x": 26,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 26,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 26,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "elec_en",
+      "role": "energy_hatch",
+      "tier": "IV/LuV Regular Energy Hatch"
+    },
+    {
+      "x": 27,
+      "y": 0,
+      "z": 14,
+      "blueprint": {
+        "x": 27,
+        "y": 0,
+        "z": 14
+      },
+      "world": {
+        "x": 27,
+        "y": 64,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "elec_out",
+      "role": "output_bus",
+      "tier": "GT Output Bus"
+    },
+    {
+      "x": 13,
+      "y": 1,
+      "z": 1,
+      "blueprint": {
+        "x": 13,
+        "y": 1,
+        "z": 1
+      },
+      "world": {
+        "x": 13,
+        "y": 65,
+        "z": 1
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 2,
+      "blueprint": {
+        "x": 12,
+        "y": 1,
+        "z": 2
+      },
+      "world": {
+        "x": 12,
+        "y": 65,
+        "z": 2
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 3,
+      "blueprint": {
+        "x": 11,
+        "y": 1,
+        "z": 3
+      },
+      "world": {
+        "x": 11,
+        "y": 65,
+        "z": 3
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 4,
+      "blueprint": {
+        "x": 4,
+        "y": 1,
+        "z": 4
+      },
+      "world": {
+        "x": 4,
+        "y": 65,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 4,
+      "blueprint": {
+        "x": 8,
+        "y": 1,
+        "z": 4
+      },
+      "world": {
+        "x": 8,
+        "y": 65,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 4,
+      "blueprint": {
+        "x": 12,
+        "y": 1,
+        "z": 4
+      },
+      "world": {
+        "x": 12,
+        "y": 65,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 16,
+      "y": 1,
+      "z": 4,
+      "blueprint": {
+        "x": 16,
+        "y": 1,
+        "z": 4
+      },
+      "world": {
+        "x": 16,
+        "y": 65,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 20,
+      "y": 1,
+      "z": 4,
+      "blueprint": {
+        "x": 20,
+        "y": 1,
+        "z": 4
+      },
+      "world": {
+        "x": 20,
+        "y": 65,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 13,
+      "y": 1,
+      "z": 5,
+      "blueprint": {
+        "x": 13,
+        "y": 1,
+        "z": 5
+      },
+      "world": {
+        "x": 13,
+        "y": 65,
+        "z": 5
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 6,
+      "blueprint": {
+        "x": 12,
+        "y": 1,
+        "z": 6
+      },
+      "world": {
+        "x": 12,
+        "y": 65,
+        "z": 6
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 7,
+      "blueprint": {
+        "x": 11,
+        "y": 1,
+        "z": 7
+      },
+      "world": {
+        "x": 11,
+        "y": 65,
+        "z": 7
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 8,
+      "blueprint": {
+        "x": 4,
+        "y": 1,
+        "z": 8
+      },
+      "world": {
+        "x": 4,
+        "y": 65,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "z": 8,
+      "blueprint": {
+        "x": 5,
+        "y": 1,
+        "z": 8
+      },
+      "world": {
+        "x": 5,
+        "y": 65,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "ims_in",
+      "role": "input_bus",
+      "tier": "GT Input Bus (+ OreDict Covers)"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 8,
+      "blueprint": {
+        "x": 7,
+        "y": 1,
+        "z": 8
+      },
+      "world": {
+        "x": 7,
+        "y": 65,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "ims_out",
+      "role": "output_bus",
+      "tier": "GT Output Bus"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 8,
+      "blueprint": {
+        "x": 8,
+        "y": 1,
+        "z": 8
+      },
+      "world": {
+        "x": 8,
+        "y": 65,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 8,
+      "blueprint": {
+        "x": 11,
+        "y": 1,
+        "z": 8
+      },
+      "world": {
+        "x": 11,
+        "y": 65,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "owp_in",
+      "role": "input_bus",
+      "tier": "GT Input Bus (+ OreDict Cover)"
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 8,
+      "blueprint": {
+        "x": 12,
+        "y": 1,
+        "z": 8
+      },
+      "world": {
+        "x": 12,
+        "y": 65,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 15550,
+      "nbt": {
+        "mID": 15550
+      },
+      "nodeId": "owp",
+      "facing": "SOUTH"
+    },
+    {
+      "x": 13,
+      "y": 1,
+      "z": 8,
+      "blueprint": {
+        "x": 13,
+        "y": 1,
+        "z": 8
+      },
+      "world": {
+        "x": 13,
+        "y": 65,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "owp_out",
+      "role": "output_bus",
+      "tier": "GT Output Bus"
+    },
+    {
+      "x": 16,
+      "y": 1,
+      "z": 8,
+      "blueprint": {
+        "x": 16,
+        "y": 1,
+        "z": 8
+      },
+      "world": {
+        "x": 16,
+        "y": 65,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 17,
+      "y": 1,
+      "z": 8,
+      "blueprint": {
+        "x": 17,
+        "y": 1,
+        "z": 8
+      },
+      "world": {
+        "x": 17,
+        "y": 65,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "sifter_in",
+      "role": "input_bus",
+      "tier": "GT Input Bus (+ OreDict Cover)"
+    },
+    {
+      "x": 18,
+      "y": 1,
+      "z": 8,
+      "blueprint": {
+        "x": 18,
+        "y": 1,
+        "z": 8
+      },
+      "world": {
+        "x": 18,
+        "y": 65,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 15542,
+      "nbt": {
+        "mID": 15542
+      },
+      "nodeId": "sifter",
+      "facing": "SOUTH"
+    },
+    {
+      "x": 19,
+      "y": 1,
+      "z": 8,
+      "blueprint": {
+        "x": 19,
+        "y": 1,
+        "z": 8
+      },
+      "world": {
+        "x": 19,
+        "y": 65,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "sifter_out",
+      "role": "output_bus",
+      "tier": "GT Output Bus"
+    },
+    {
+      "x": 20,
+      "y": 1,
+      "z": 8,
+      "blueprint": {
+        "x": 20,
+        "y": 1,
+        "z": 8
+      },
+      "world": {
+        "x": 20,
+        "y": 65,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 26,
+      "y": 1,
+      "z": 10,
+      "blueprint": {
+        "x": 26,
+        "y": 1,
+        "z": 10
+      },
+      "world": {
+        "x": 26,
+        "y": 65,
+        "z": 10
+      },
+      "registryName": "appliedenergistics2:tile.BlockDrive",
+      "meta": 0,
+      "nodeId": "finished_drive",
+      "facing": "SOUTH"
+    },
+    {
+      "x": 26,
+      "y": 1,
+      "z": 11,
+      "blueprint": {
+        "x": 26,
+        "y": 1,
+        "z": 11
+      },
+      "world": {
+        "x": 26,
+        "y": 65,
+        "z": 11
+      },
+      "registryName": "appliedenergistics2:tile.BlockCableBus",
+      "meta": 0,
+      "nodeId": "ae2_subnet_controller",
+      "facing": "SOUTH"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 14,
+      "blueprint": {
+        "x": 1,
+        "y": 1,
+        "z": 14
+      },
+      "world": {
+        "x": 1,
+        "y": 65,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "icb_hg_in",
+      "role": "input_bus",
+      "tier": "GT Input Bus"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 14,
+      "blueprint": {
+        "x": 2,
+        "y": 1,
+        "z": 14
+      },
+      "world": {
+        "x": 2,
+        "y": 65,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 15551,
+      "nbt": {
+        "mID": 15551
+      },
+      "nodeId": "icb_hg",
+      "facing": "NORTH"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "z": 14,
+      "blueprint": {
+        "x": 3,
+        "y": 1,
+        "z": 14
+      },
+      "world": {
+        "x": 3,
+        "y": 65,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "icb_hg_out",
+      "role": "output_bus",
+      "tier": "GT Output Bus"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 14,
+      "blueprint": {
+        "x": 7,
+        "y": 1,
+        "z": 14
+      },
+      "world": {
+        "x": 7,
+        "y": 65,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "icb_ps_in",
+      "role": "input_bus",
+      "tier": "GT Input Bus"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 14,
+      "blueprint": {
+        "x": 8,
+        "y": 1,
+        "z": 14
+      },
+      "world": {
+        "x": 8,
+        "y": 65,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 15551,
+      "nbt": {
+        "mID": 15551
+      },
+      "nodeId": "icb_ps",
+      "facing": "NORTH"
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "z": 14,
+      "blueprint": {
+        "x": 9,
+        "y": 1,
+        "z": 14
+      },
+      "world": {
+        "x": 9,
+        "y": 65,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "icb_ps_out",
+      "role": "output_bus",
+      "tier": "GT Output Bus"
+    },
+    {
+      "x": 13,
+      "y": 1,
+      "z": 14,
+      "blueprint": {
+        "x": 13,
+        "y": 1,
+        "z": 14
+      },
+      "world": {
+        "x": 13,
+        "y": 65,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "ltr_in",
+      "role": "input_bus",
+      "tier": "GT Input Bus (+ OreDict Cover)"
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 14,
+      "blueprint": {
+        "x": 14,
+        "y": 1,
+        "z": 14
+      },
+      "world": {
+        "x": 14,
+        "y": 65,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "ltr_muf",
+      "role": "muffler_hatch",
+      "tier": "GT Muffler Hatch"
+    },
+    {
+      "x": 15,
+      "y": 1,
+      "z": 14,
+      "blueprint": {
+        "x": 15,
+        "y": 1,
+        "z": 14
+      },
+      "world": {
+        "x": 15,
+        "y": 65,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "ltr_out",
+      "role": "output_bus",
+      "tier": "GT Output Bus"
+    },
+    {
+      "x": 18,
+      "y": 1,
+      "z": 14,
+      "blueprint": {
+        "x": 18,
+        "y": 1,
+        "z": 14
+      },
+      "world": {
+        "x": 18,
+        "y": 65,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "cent_in",
+      "role": "input_bus",
+      "tier": "GT Input Bus (+ OreDict Covers)"
+    },
+    {
+      "x": 22,
+      "y": 1,
+      "z": 14,
+      "blueprint": {
+        "x": 22,
+        "y": 1,
+        "z": 14
+      },
+      "world": {
+        "x": 22,
+        "y": 65,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "cent_out",
+      "role": "output_bus",
+      "tier": "GT Output Bus"
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 18,
+      "blueprint": {
+        "x": 12,
+        "y": 1,
+        "z": 18
+      },
+      "world": {
+        "x": 12,
+        "y": 65,
+        "z": 18
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 16,
+      "y": 1,
+      "z": 18,
+      "blueprint": {
+        "x": 16,
+        "y": 1,
+        "z": 18
+      },
+      "world": {
+        "x": 16,
+        "y": 65,
+        "z": 18
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 4,
+      "blueprint": {
+        "x": 4,
+        "y": 2,
+        "z": 4
+      },
+      "world": {
+        "x": 4,
+        "y": 66,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 4,
+      "blueprint": {
+        "x": 8,
+        "y": 2,
+        "z": 4
+      },
+      "world": {
+        "x": 8,
+        "y": 66,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "z": 4,
+      "blueprint": {
+        "x": 11,
+        "y": 2,
+        "z": 4
+      },
+      "world": {
+        "x": 11,
+        "y": 66,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 4,
+      "blueprint": {
+        "x": 13,
+        "y": 2,
+        "z": 4
+      },
+      "world": {
+        "x": 13,
+        "y": 66,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 16,
+      "y": 2,
+      "z": 4,
+      "blueprint": {
+        "x": 16,
+        "y": 2,
+        "z": 4
+      },
+      "world": {
+        "x": 16,
+        "y": 66,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 20,
+      "y": 2,
+      "z": 4,
+      "blueprint": {
+        "x": 20,
+        "y": 2,
+        "z": 4
+      },
+      "world": {
+        "x": 20,
+        "y": 66,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 8,
+      "blueprint": {
+        "x": 4,
+        "y": 2,
+        "z": 8
+      },
+      "world": {
+        "x": 4,
+        "y": 66,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 8,
+      "blueprint": {
+        "x": 8,
+        "y": 2,
+        "z": 8
+      },
+      "world": {
+        "x": 8,
+        "y": 66,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 12,
+      "y": 2,
+      "z": 8,
+      "blueprint": {
+        "x": 12,
+        "y": 2,
+        "z": 8
+      },
+      "world": {
+        "x": 12,
+        "y": 66,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "owp_ih",
+      "role": "input_hatch",
+      "tier": "GT Input Hatch (Water ONLY)"
+    },
+    {
+      "x": 16,
+      "y": 2,
+      "z": 8,
+      "blueprint": {
+        "x": 16,
+        "y": 2,
+        "z": 8
+      },
+      "world": {
+        "x": 16,
+        "y": 66,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 20,
+      "y": 2,
+      "z": 8,
+      "blueprint": {
+        "x": 20,
+        "y": 2,
+        "z": 8
+      },
+      "world": {
+        "x": 20,
+        "y": 66,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 14,
+      "blueprint": {
+        "x": 2,
+        "y": 2,
+        "z": 14
+      },
+      "world": {
+        "x": 2,
+        "y": 66,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "icb_hg_ih",
+      "role": "input_hatch",
+      "tier": "GT Input Hatch (Mercury ONLY)"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 14,
+      "blueprint": {
+        "x": 8,
+        "y": 2,
+        "z": 14
+      },
+      "world": {
+        "x": 8,
+        "y": 66,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "icb_ps_ih",
+      "role": "input_hatch",
+      "tier": "GT Input Hatch (Na₂S₂O₈ ONLY)"
+    },
+    {
+      "x": 20,
+      "y": 2,
+      "z": 15,
+      "blueprint": {
+        "x": 20,
+        "y": 2,
+        "z": 15
+      },
+      "world": {
+        "x": 20,
+        "y": 66,
+        "z": 15
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 15512,
+      "nbt": {
+        "mID": 15512
+      },
+      "nodeId": "cent",
+      "facing": "NORTH"
+    },
+    {
+      "x": 26,
+      "y": 2,
+      "z": 15,
+      "blueprint": {
+        "x": 26,
+        "y": 2,
+        "z": 15
+      },
+      "world": {
+        "x": 26,
+        "y": 66,
+        "z": 15
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 15514,
+      "nbt": {
+        "mID": 15514
+      },
+      "nodeId": "elec",
+      "facing": "NORTH"
+    },
+    {
+      "x": 12,
+      "y": 2,
+      "z": 18,
+      "blueprint": {
+        "x": 12,
+        "y": 2,
+        "z": 18
+      },
+      "world": {
+        "x": 12,
+        "y": 66,
+        "z": 18
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 16,
+      "y": 2,
+      "z": 18,
+      "blueprint": {
+        "x": 16,
+        "y": 2,
+        "z": 18
+      },
+      "world": {
+        "x": 16,
+        "y": 66,
+        "z": 18
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 1,
+      "blueprint": {
+        "x": 11,
+        "y": 3,
+        "z": 1
+      },
+      "world": {
+        "x": 11,
+        "y": 67,
+        "z": 1
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "z": 2,
+      "blueprint": {
+        "x": 12,
+        "y": 3,
+        "z": 2
+      },
+      "world": {
+        "x": 12,
+        "y": 67,
+        "z": 2
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 3,
+      "blueprint": {
+        "x": 13,
+        "y": 3,
+        "z": 3
+      },
+      "world": {
+        "x": 13,
+        "y": 67,
+        "z": 3
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 4,
+      "blueprint": {
+        "x": 4,
+        "y": 3,
+        "z": 4
+      },
+      "world": {
+        "x": 4,
+        "y": 67,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 4,
+      "blueprint": {
+        "x": 8,
+        "y": 3,
+        "z": 4
+      },
+      "world": {
+        "x": 8,
+        "y": 67,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 16,
+      "y": 3,
+      "z": 4,
+      "blueprint": {
+        "x": 16,
+        "y": 3,
+        "z": 4
+      },
+      "world": {
+        "x": 16,
+        "y": 67,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 20,
+      "y": 3,
+      "z": 4,
+      "blueprint": {
+        "x": 20,
+        "y": 3,
+        "z": 4
+      },
+      "world": {
+        "x": 20,
+        "y": 67,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 5,
+      "blueprint": {
+        "x": 11,
+        "y": 3,
+        "z": 5
+      },
+      "world": {
+        "x": 11,
+        "y": 67,
+        "z": 5
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "z": 6,
+      "blueprint": {
+        "x": 12,
+        "y": 3,
+        "z": 6
+      },
+      "world": {
+        "x": 12,
+        "y": 67,
+        "z": 6
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 7,
+      "blueprint": {
+        "x": 13,
+        "y": 3,
+        "z": 7
+      },
+      "world": {
+        "x": 13,
+        "y": 67,
+        "z": 7
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 8,
+      "blueprint": {
+        "x": 4,
+        "y": 3,
+        "z": 8
+      },
+      "world": {
+        "x": 4,
+        "y": 67,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 8,
+      "blueprint": {
+        "x": 8,
+        "y": 3,
+        "z": 8
+      },
+      "world": {
+        "x": 8,
+        "y": 67,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 16,
+      "y": 3,
+      "z": 8,
+      "blueprint": {
+        "x": 16,
+        "y": 3,
+        "z": 8
+      },
+      "world": {
+        "x": 16,
+        "y": 67,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 20,
+      "y": 3,
+      "z": 8,
+      "blueprint": {
+        "x": 20,
+        "y": 3,
+        "z": 8
+      },
+      "world": {
+        "x": 20,
+        "y": 67,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 15,
+      "blueprint": {
+        "x": 14,
+        "y": 3,
+        "z": 15
+      },
+      "world": {
+        "x": 14,
+        "y": 67,
+        "z": 15
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 16,
+      "blueprint": {
+        "x": 13,
+        "y": 3,
+        "z": 16
+      },
+      "world": {
+        "x": 13,
+        "y": 67,
+        "z": 16
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 15,
+      "y": 3,
+      "z": 16,
+      "blueprint": {
+        "x": 15,
+        "y": 3,
+        "z": 16
+      },
+      "world": {
+        "x": 15,
+        "y": 67,
+        "z": 16
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 17,
+      "blueprint": {
+        "x": 14,
+        "y": 3,
+        "z": 17
+      },
+      "world": {
+        "x": 14,
+        "y": 67,
+        "z": 17
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "z": 18,
+      "blueprint": {
+        "x": 12,
+        "y": 3,
+        "z": 18
+      },
+      "world": {
+        "x": 12,
+        "y": 67,
+        "z": 18
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 16,
+      "y": 3,
+      "z": 18,
+      "blueprint": {
+        "x": 16,
+        "y": 3,
+        "z": 18
+      },
+      "world": {
+        "x": 16,
+        "y": 67,
+        "z": 18
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 4,
+      "blueprint": {
+        "x": 4,
+        "y": 4,
+        "z": 4
+      },
+      "world": {
+        "x": 4,
+        "y": 68,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 4,
+      "blueprint": {
+        "x": 8,
+        "y": 4,
+        "z": 4
+      },
+      "world": {
+        "x": 8,
+        "y": 68,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 16,
+      "y": 4,
+      "z": 4,
+      "blueprint": {
+        "x": 16,
+        "y": 4,
+        "z": 4
+      },
+      "world": {
+        "x": 16,
+        "y": 68,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 20,
+      "y": 4,
+      "z": 4,
+      "blueprint": {
+        "x": 20,
+        "y": 4,
+        "z": 4
+      },
+      "world": {
+        "x": 20,
+        "y": 68,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 8,
+      "blueprint": {
+        "x": 4,
+        "y": 4,
+        "z": 8
+      },
+      "world": {
+        "x": 4,
+        "y": 68,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 8,
+      "blueprint": {
+        "x": 8,
+        "y": 4,
+        "z": 8
+      },
+      "world": {
+        "x": 8,
+        "y": 68,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 16,
+      "y": 4,
+      "z": 8,
+      "blueprint": {
+        "x": 16,
+        "y": 4,
+        "z": 8
+      },
+      "world": {
+        "x": 16,
+        "y": 68,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 20,
+      "y": 4,
+      "z": 8,
+      "blueprint": {
+        "x": 20,
+        "y": 4,
+        "z": 8
+      },
+      "world": {
+        "x": 20,
+        "y": 68,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 305,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 25,
+      "y": 4,
+      "z": 14,
+      "blueprint": {
+        "x": 25,
+        "y": 4,
+        "z": 14
+      },
+      "world": {
+        "x": 25,
+        "y": 68,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "gtMetaId": 90,
+      "nbt": {
+        "mID": 90
+      },
+      "hatchId": "elec_mt",
+      "role": "maintenance_hatch",
+      "tier": "GT Maintenance Hatch"
+    },
+    {
+      "x": 27,
+      "y": 4,
+      "z": 14,
+      "blueprint": {
+        "x": 27,
+        "y": 4,
+        "z": 14
+      },
+      "world": {
+        "x": 27,
+        "y": 68,
+        "z": 14
+      },
+      "registryName": "gregtech:gt.blockmachines",
+      "meta": 0,
+      "hatchId": "elec_muf",
+      "role": "muffler_hatch",
+      "tier": "GT Muffler Hatch"
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 15,
+      "blueprint": {
+        "x": 14,
+        "y": 4,
+        "z": 15
+      },
+      "world": {
+        "x": 14,
+        "y": 68,
+        "z": 15
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 16,
+      "blueprint": {
+        "x": 13,
+        "y": 4,
+        "z": 16
+      },
+      "world": {
+        "x": 13,
+        "y": 68,
+        "z": 16
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 15,
+      "y": 4,
+      "z": 16,
+      "blueprint": {
+        "x": 15,
+        "y": 4,
+        "z": 16
+      },
+      "world": {
+        "x": 15,
+        "y": 68,
+        "z": 16
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 17,
+      "blueprint": {
+        "x": 14,
+        "y": 4,
+        "z": 17
+      },
+      "world": {
+        "x": 14,
+        "y": 68,
+        "z": 17
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 18,
+      "blueprint": {
+        "x": 12,
+        "y": 4,
+        "z": 18
+      },
+      "world": {
+        "x": 12,
+        "y": 68,
+        "z": 18
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 16,
+      "y": 4,
+      "z": 18,
+      "blueprint": {
+        "x": 16,
+        "y": 4,
+        "z": 18
+      },
+      "world": {
+        "x": 16,
+        "y": 68,
+        "z": 18
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 4,
+      "blueprint": {
+        "x": 4,
+        "y": 5,
+        "z": 4
+      },
+      "world": {
+        "x": 4,
+        "y": 69,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 4,
+      "blueprint": {
+        "x": 8,
+        "y": 5,
+        "z": 4
+      },
+      "world": {
+        "x": 8,
+        "y": 69,
+        "z": 4
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 8,
+      "blueprint": {
+        "x": 4,
+        "y": 5,
+        "z": 8
+      },
+      "world": {
+        "x": 4,
+        "y": 69,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 8,
+      "blueprint": {
+        "x": 8,
+        "y": 5,
+        "z": 8
+      },
+      "world": {
+        "x": 8,
+        "y": 69,
+        "z": 8
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 372,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 18,
+      "blueprint": {
+        "x": 12,
+        "y": 5,
+        "z": 18
+      },
+      "world": {
+        "x": 12,
+        "y": 69,
+        "z": 18
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 16,
+      "y": 5,
+      "z": 18,
+      "blueprint": {
+        "x": 16,
+        "y": 5,
+        "z": 18
+      },
+      "world": {
+        "x": 16,
+        "y": 69,
+        "z": 18
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 18,
+      "blueprint": {
+        "x": 12,
+        "y": 6,
+        "z": 18
+      },
+      "world": {
+        "x": 12,
+        "y": 70,
+        "z": 18
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    },
+    {
+      "x": 16,
+      "y": 6,
+      "z": 18,
+      "blueprint": {
+        "x": 16,
+        "y": 6,
+        "z": 18
+      },
+      "world": {
+        "x": 16,
+        "y": 70,
+        "z": 18
+      },
+      "registryName": "gregtech:gt.blockframes",
+      "meta": 348,
+      "metaNote": "meta > 15 cannot be stored in the schematic Data nibble; schematic holds meta & 15"
+    }
+  ]
+}

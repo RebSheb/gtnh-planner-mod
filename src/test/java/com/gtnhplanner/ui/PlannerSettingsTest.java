@@ -71,4 +71,12 @@ class PlannerSettingsTest {
         assertTrue(PlannerSettings.powerAsAmps());
         assertTrue(PlannerSettings.peakPower());
     }
+
+    @Test
+    void blueprintsStayOffUntilTurnedOn(@TempDir final File dir) {
+        PlannerSettings.useFile(new File(dir, "settings.properties"));
+        assertFalse(PlannerSettings.blueprints());
+        PlannerSettings.setBlueprints(true);
+        assertTrue(PlannerSettings.blueprints());
+    }
 }

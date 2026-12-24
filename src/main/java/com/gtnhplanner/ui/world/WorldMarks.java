@@ -44,6 +44,7 @@ final class WorldMarks {
         GL11.glPopAttrib();
         GL11.glDepthMask(true);
         GL11.glColor4f(1, 1, 1, 1);
+        GL11.glLineWidth(1f);
     }
 
     /** The camera's distance to a block's centre. */
@@ -76,6 +77,30 @@ final class WorldMarks {
     static void outline(final int x, final int y, final int z, final int rgb, final float grow, final float width,
         final float strength) {
         outline(new double[] { x, y, z, x + 1, y + 1, z + 1 }, rgb, grow, width, strength);
+    }
+
+    /** Placeholder ghosts: dashed edges so they never read as a solid mismatch. */
+    static void outlineDashed(final int x, final int y, final int z, final int rgb, final float grow, final float width,
+        final float strength) {
+        GL11.glEnable(GL11.GL_LINE_STIPPLE);
+        GL11.glLineStipple(1, (short) 0xF0F0);
+        try {
+            outline(x, y, z, rgb, grow, width, strength);
+        } finally {
+            GL11.glDisable(GL11.GL_LINE_STIPPLE);
+        }
+    }
+
+    /** A dashed world line (P2P pair, placeholder links). Stipple is restored after. */
+    static void lineDashed(final double x0, final double y0, final double z0, final double x1, final double y1,
+        final double z1, final int rgb, final float width) {
+        GL11.glEnable(GL11.GL_LINE_STIPPLE);
+        GL11.glLineStipple(1, (short) 0x00FF);
+        try {
+            line(x0, y0, z0, x1, y1, z1, rgb, width);
+        } finally {
+            GL11.glDisable(GL11.GL_LINE_STIPPLE);
+        }
     }
 
     /** {@link #outline} of a box {x0, y0, z0, x1, y1, z1}: a whole structure's. */
@@ -406,6 +431,11 @@ final class WorldMarks {
 
     static void endPanel() {
         GL11.glPopMatrix();
+    }
+
+    /** A translucent cube inside a block, used for AE2 cable tubes and blueprint tints. */
+    static void fill(final int x, final int y, final int z, final int rgb, final float alpha, final float inset) {
+        box(x + inset, y + inset, z + inset, x + 1 - inset, y + 1 - inset, z + 1 - inset, rgb, alpha);
     }
 
     private static void box(final double x0, final double y0, final double z0, final double x1, final double y1,
