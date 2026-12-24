@@ -1,0 +1,88 @@
+# Blueprint hologram — local testing
+
+Client-only. Nothing talks to a server, agentbridge, or port 8765. The gear toggle **Blueprints** is off until you turn it on.
+
+## Folder
+
+Drop JSON into:
+
+```
+.minecraft/config/gtnhplanner/blueprints/<name>.json
+.minecraft/config/gtnhplanner/blueprints/<name>.diff.json   # optional sidecar
+```
+
+Dev game: `run/client/config/gtnhplanner/blueprints/`. Names are a basename only (`ore-line.json`). Paths, `..`, and `.diff.json` as the load name are refused.
+
+Turn on **In the world → Blueprints**. Optional: **Hide matched**, **Blueprint legend**.
+
+## Commands (`/gtnhbp`)
+
+| Command | What it does |
+| --- | --- |
+| `list` | Files in the folder |
+| `load <file>` | Read JSON + sidecar; resets the Y slice |
+| `reload` | Re-read the same files; keeps slice / legend |
+| `export <name>` | Write into that folder only |
+| `diff [file]` | Re-read `<stem>.diff.json` |
+| `route` | AE2 A* using live obstacles (chunk-safe, cap 65536) |
+| `slice <y\|all\|up\|down>` | Ghosts and hatch markers on one world Y |
+| `bom` | Materials; placeholders listed separately |
+| `legend` | Toggle the corner colour key |
+| `clear` | Unload |
+
+Right-click a hatch ghost to pick its role (Esc cancels). A blueprint for dimension 0 does not draw in the Nether or End.
+
+## Diff tints
+
+Sidecar arrays: `matched`, `missing`, `wrong`, `extraObstacles`, `placeholders`, `unloaded`. Optional `summary`, `syntheticFixture`, `ae2LiveChannelsNote` are ignored if odd-shaped.
+
+| Kind | Look |
+| --- | --- |
+| matched | green (hidden if Hide matched) |
+| missing | cyan |
+| wrong | amber |
+| extraObstacles | red |
+| placeholders | muted grey **dashed** — not a mismatch |
+| unloaded | muted slate/violet outline — chunk not loaded on the server |
+
+Priority when a cell is in several lists: obstacle > wrong > missing > unloaded > placeholder > matched.
+
+## AE2 legend
+
+- Thin tube: covered/smart, **8** channels.
+- Thicker tube: dense / P2P, **32** channels.
+- Red fill: mixed colour or overload warning.
+- Magenta dashed line + label: `p2p_in` / `p2p_out` pair on the same subnet.
+- Channel badges are **planned channels only**, not live AE2.
+
+## Mock diff
+
+1. Load a small relative blueprint (a few casings + one hatch).
+2. Copy `<name>.json` to `<name>.diff.json` and replace the body with:
+
+```json
+{
+  "matched": [{ "x": 100, "y": 64, "z": 200 }],
+  "missing": [{ "x": 101, "y": 64, "z": 200 }],
+  "wrong": [{ "x": 102, "y": 64, "z": 200 }],
+  "placeholders": [{ "x": 103, "y": 64, "z": 200 }],
+  "unloaded": [{ "x": 104, "y": 64, "z": 200 }],
+  "extraObstacles": [{ "x": 105, "y": 64, "z": 200 }],
+  "summary": { "ok": true },
+  "syntheticFixture": true,
+  "ae2LiveChannelsNote": "planned channels only"
+}
+```
+
+Use world coordinates (origin + local) for each cell.
+
+3. `/gtnhbp reload` or `diff`. Grey dashed ≠ red. Violet ≠ missing cyan.
+4. `agentbridge_client.py pull-diff` (elsewhere) writes that sidecar; `/gtnhbp reload` picks it up without clearing `/gtnhbp slice`.
+
+## Troubleshooting
+
+- Nothing in the world: gear **Blueprints** off, wrong dimension, or slice Y filtering every ghost (`/gtnhbp slice all`).
+- Freeze on `/gtnhbp route`: should not. Chat says `truncated at 65536` or `unloaded skipped`. Fly to load chunks and route again.
+- Export missing: the file is only under `config/gtnhplanner/blueprints/`. A name with `/` or `..` is refused.
+- Hatch picker stuck: Esc, or leave the world — it closes on unload and disconnect.
+- GL artefacts after the hologram: report a screenshot; world-last draw restores blend / depth / line width in `finally`.

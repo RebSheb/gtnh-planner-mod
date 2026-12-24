@@ -4,14 +4,18 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.command.CommandBase;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.EnumChatFormatting;
 
 import com.gtnhplanner.blueprint.Blueprint;
+import com.gtnhplanner.blueprint.BlueprintBom;
 import com.gtnhplanner.blueprint.BlueprintDiff;
 import com.gtnhplanner.blueprint.BlueprintNames;
+import com.gtnhplanner.blueprint.BlueprintSlice;
+import com.gtnhplanner.blueprint.WorldScan;
 import com.gtnhplanner.blueprint.game.BlueprintSession;
 import com.gtnhplanner.blueprint.game.BlueprintStore;
 import com.gtnhplanner.ui.PlannerSettings;
@@ -30,7 +34,7 @@ public class BlueprintCommand extends CommandBase {
 
     @Override
     public String getCommandUsage(final ICommandSender sender) {
-        return "/" + COMMAND_NAME + " <list|load|export|diff|route|clear> [file]";
+        return "/" + COMMAND_NAME + " <list|load|export|diff|route|slice|bom|reload|legend|clear> [arg]";
     }
 
     @Override
@@ -50,6 +54,10 @@ public class BlueprintCommand extends CommandBase {
             case "export" -> export(sender, arg(args, 1));
             case "diff" -> diff(sender, arg(args, 1));
             case "route" -> route(sender);
+            case "slice" -> slice(sender, arg(args, 1));
+            case "bom" -> bom(sender);
+            case "reload" -> reload(sender);
+            case "legend" -> legend(sender);
             case "clear" -> {
                 BlueprintSession.clear();
                 say(sender, EnumChatFormatting.GRAY, "Blueprint cleared.");
@@ -60,11 +68,24 @@ public class BlueprintCommand extends CommandBase {
 
     @Override
     public List addTabCompletionOptions(final ICommandSender sender, final String[] args) {
-        if (args.length == 1)
-            return getListOfStringsMatchingLastWord(args, "list", "load", "export", "diff", "route", "clear");
+        if (args.length == 1) return getListOfStringsMatchingLastWord(
+            args,
+            "list",
+            "load",
+            "export",
+            "diff",
+            "route",
+            "slice",
+            "bom",
+            "reload",
+            "legend",
+            "clear");
         if (args.length == 2 && ("load".equals(args[0]) || "diff".equals(args[0]) || "export".equals(args[0]))) {
             final List<String> names = new ArrayList<>(BlueprintStore.list());
             return getListOfStringsMatchingLastWord(args, names.toArray(new String[0]));
+        }
+        if (args.length == 2 && "slice".equals(args[0])) {
+            return getListOfStringsMatchingLastWord(args, "all", "up", "down");
         }
         return null;
     }
@@ -91,26 +112,40 @@ public class BlueprintCommand extends CommandBase {
         }
         try {
             BlueprintSession.load(name);
-            final Blueprint b = BlueprintSession.blueprint();
-            say(
-                sender,
-                EnumChatFormatting.GREEN,
-                "Loaded " + b.meta()
-                    .name()
-                    + " ("
-                    + b.nodes()
-                        .size()
-                    + " machines, "
-                    + b.hatches()
-                        .size()
-                    + " hatches).");
-            if (!BlueprintSession.diff()
-                .empty()) say(sender, EnumChatFormatting.AQUA, "Diff sidecar applied.");
-            if (!PlannerSettings.blueprints())
-                say(sender, EnumChatFormatting.YELLOW, "Turn on Blueprints in the gear to see it in the world.");
+            loadedSay(sender);
         } catch (final IOException e) {
             say(sender, EnumChatFormatting.RED, e.getMessage() == null ? "Could not load that file." : e.getMessage());
         }
+    }
+
+    private static void reload(final ICommandSender sender) {
+        try {
+            BlueprintSession.reload();
+            say(sender, EnumChatFormatting.GREEN, "Reloaded " + BlueprintSession.fileName() + ".");
+            loadedSay(sender);
+        } catch (final IOException e) {
+            say(sender, EnumChatFormatting.RED, e.getMessage() == null ? "Nothing to reload." : e.getMessage());
+        }
+    }
+
+    private static void loadedSay(final ICommandSender sender) {
+        final Blueprint b = BlueprintSession.blueprint();
+        say(
+            sender,
+            EnumChatFormatting.GREEN,
+            "Loaded " + b.meta()
+                .name()
+                + " ("
+                + b.nodes()
+                    .size()
+                + " machines, "
+                + b.hatches()
+                    .size()
+                + " hatches).");
+        if (!BlueprintSession.diff()
+            .empty()) say(sender, EnumChatFormatting.AQUA, "Diff sidecar applied.");
+        if (!PlannerSettings.blueprints())
+            say(sender, EnumChatFormatting.YELLOW, "Turn on Blueprints in the gear to see it in the world.");
     }
 
     private static void export(final ICommandSender sender, final String name) {
@@ -140,7 +175,17 @@ public class BlueprintCommand extends CommandBase {
         final BlueprintDiff d = BlueprintStore.readDiff(file);
         BlueprintSession.setDiff(d);
         if (d.empty()) say(sender, EnumChatFormatting.GRAY, "No diff sidecar for " + file + ".");
-        else say(sender, EnumChatFormatting.AQUA, "Diff loaded for " + file + ".");
+        else say(
+            sender,
+            EnumChatFormatting.AQUA,
+            "Diff loaded for " + file
+                + " (placeholders "
+                + d.placeholders()
+                    .size()
+                + ", unloaded "
+                + d.unloaded()
+                    .size()
+                + ").");
     }
 
     private static void route(final ICommandSender sender) {
@@ -148,13 +193,71 @@ public class BlueprintCommand extends CommandBase {
             say(sender, EnumChatFormatting.RED, "Load a blueprint first.");
             return;
         }
-        BlueprintSession.routeFromWorld();
+        final WorldScan.Report report = BlueprintSession.routeFromWorld();
         say(
             sender,
             EnumChatFormatting.GREEN,
             "AE2 routes updated (" + BlueprintSession.blueprint()
                 .ae2Edges()
                 .size() + " cables).");
+        say(
+            sender,
+            report.truncated() || report.skippedUnloaded() > 0 ? EnumChatFormatting.YELLOW : EnumChatFormatting.GRAY,
+            report.chat());
+    }
+
+    private static void slice(final ICommandSender sender, final String arg) {
+        if (!BlueprintSession.loaded()) {
+            say(sender, EnumChatFormatting.RED, "Load a blueprint first.");
+            return;
+        }
+        final Minecraft mc = Minecraft.getMinecraft();
+        final int playerY = mc.thePlayer == null ? 64 : (int) Math.floor(mc.thePlayer.posY);
+        try {
+            BlueprintSession.setSliceY(BlueprintSlice.apply(BlueprintSession.sliceY(), arg, playerY, 0, 255));
+            say(sender, EnumChatFormatting.AQUA, BlueprintSlice.label(BlueprintSession.sliceY()));
+        } catch (final IllegalArgumentException e) {
+            say(sender, EnumChatFormatting.RED, "/gtnhbp slice <y|all|up|down>");
+        }
+    }
+
+    private static void bom(final ICommandSender sender) {
+        if (!BlueprintSession.loaded()) {
+            say(sender, EnumChatFormatting.RED, "Load a blueprint first.");
+            return;
+        }
+        final BlueprintBom.Report report = BlueprintBom.of(BlueprintSession.blueprint(), BlueprintSession.diff());
+        if (report.empty()) {
+            say(sender, EnumChatFormatting.GRAY, "Nothing to craft on this blueprint.");
+            return;
+        }
+        say(sender, EnumChatFormatting.GOLD, "Materials (remaining / needed):");
+        for (final BlueprintBom.Line line : report.craft()) {
+            say(
+                sender,
+                line.remaining() == 0 ? EnumChatFormatting.DARK_GREEN : EnumChatFormatting.WHITE,
+                "  " + line.remaining() + "/" + line.needed() + "  " + line.name());
+        }
+        if (!report.placeholders()
+            .isEmpty()) {
+            say(sender, EnumChatFormatting.GRAY, "Placeholders / verify ID:");
+            for (final BlueprintBom.Line line : report.placeholders()) {
+                say(
+                    sender,
+                    EnumChatFormatting.DARK_GRAY,
+                    "  " + line.needed() + "  " + line.name() + "  (placeholder)");
+            }
+        }
+        if (report.matchedSubtracted() > 0)
+            say(sender, EnumChatFormatting.AQUA, "Subtracted " + report.matchedSubtracted() + " matched cell(s).");
+    }
+
+    private static void legend(final ICommandSender sender) {
+        PlannerSettings.setBlueprintLegend(!PlannerSettings.blueprintLegend());
+        say(
+            sender,
+            EnumChatFormatting.AQUA,
+            PlannerSettings.blueprintLegend() ? "Blueprint legend on." : "Blueprint legend off.");
     }
 
     private static String arg(final String[] args, final int i) {

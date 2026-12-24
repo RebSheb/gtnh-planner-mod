@@ -224,6 +224,15 @@ public final class PlannerSettings {
         set("world.blueprintHideMatched", on);
     }
 
+    /** Compact colour legend for blueprint diffs and AE2 cable styles. On when Blueprints are on. */
+    public static boolean blueprintLegend() {
+        return bool("world.blueprintLegend", true);
+    }
+
+    public static void setBlueprintLegend(final boolean on) {
+        set("world.blueprintLegend", on);
+    }
+
     /** The plan overlaid on the world: its placed cards over their blocks, with their wires. */
     public static boolean arLens() {
         return bool("world.ar", true);

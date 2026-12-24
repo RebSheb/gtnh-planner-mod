@@ -11,6 +11,7 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.world.World;
 
 import com.gtnhplanner.blueprint.Blueprint;
@@ -20,12 +21,15 @@ import com.gtnhplanner.blueprint.Blueprint.Node;
 import com.gtnhplanner.blueprint.Blueprint.Origin;
 import com.gtnhplanner.blueprint.BlueprintDiff;
 import com.gtnhplanner.blueprint.BlueprintJson;
+import com.gtnhplanner.blueprint.BlueprintSlice;
 import com.gtnhplanner.blueprint.Blueprints;
 import com.gtnhplanner.blueprint.Facing;
 import com.gtnhplanner.blueprint.HatchRole;
 import com.gtnhplanner.blueprint.Vec3i;
+import com.gtnhplanner.blueprint.WorldScan;
 import com.gtnhplanner.data.flowchart.Graph;
 import com.gtnhplanner.data.flowchart.Plan;
+import com.gtnhplanner.ui.world.HatchPickerGui;
 import com.gtnhplanner.ui.world.WorldLinks;
 
 /**
@@ -38,6 +42,10 @@ public final class BlueprintSession {
     @Nullable
     private static String fileName;
     private static boolean loaded;
+    @Nullable
+    private static Integer sliceY;
+    @Nullable
+    private static WorldScan.Report lastScan;
 
     private BlueprintSession() {}
 
@@ -58,20 +66,73 @@ public final class BlueprintSession {
         return diff;
     }
 
+    @Nullable
+    public static Integer sliceY() {
+        return sliceY;
+    }
+
+    public static void setSliceY(@Nullable final Integer y) {
+        sliceY = y;
+    }
+
+    public static boolean showsLayer(final int worldY) {
+        return BlueprintSlice.shows(sliceY, worldY);
+    }
+
+    @Nullable
+    public static WorldScan.Report lastScan() {
+        return lastScan;
+    }
+
     public static void clear() {
         blueprint = BlueprintJson.empty();
         diff = BlueprintDiff.none();
         fileName = null;
         loaded = false;
+        sliceY = null;
+        lastScan = null;
+        closePicker();
+    }
+
+    /**
+     * Drops live-world caches and closes the hatch picker. The loaded JSON stays so returning to the blueprint's
+     * dimension can draw again.
+     */
+    public static void releaseWorld() {
+        lastScan = null;
+        closePicker();
+    }
+
+    public static boolean sameDimension(@Nullable final World world) {
+        if (world == null || world.provider == null || !loaded) return false;
+        return world.provider.dimensionId == blueprint.origin()
+            .dimension();
+    }
+
+    public static boolean drawable(@Nullable final Minecraft mc) {
+        if (mc == null || mc.theWorld == null || mc.thePlayer == null) return false;
+        return loaded && sameDimension(mc.theWorld);
     }
 
     public static void load(final String name) throws IOException {
+        readFile(name);
+        sliceY = null;
+    }
+
+    /** Re-reads the active JSON and {@code <stem>.diff.json} without clearing slice or legend prefs. */
+    public static void reload() throws IOException {
+        if (!loaded || fileName == null) throw new IOException("No blueprint loaded.");
+        readFile(fileName);
+    }
+
+    private static void readFile(final String name) throws IOException {
         final Blueprint next = BlueprintStore.read(name);
         if (next == null) throw new IOException("No blueprint named " + name + ".");
         blueprint = next;
         diff = BlueprintStore.readDiff(name);
         fileName = name;
         loaded = true;
+        lastScan = null;
     }
 
     public static void setDiff(final BlueprintDiff next) {
@@ -96,56 +157,55 @@ public final class BlueprintSession {
         return null;
     }
 
-    public static void routeFromWorld() {
-        if (!loaded) return;
-        blueprint = Blueprints.routed(blueprint, worldObstacles());
+    public static WorldScan.Report routeFromWorld() {
+        final WorldScan.Report report = scanWorld();
+        lastScan = report;
+        if (!loaded) return report;
+        blueprint = Blueprints.routed(blueprint, report.blocked());
         if (fileName != null) {
             try {
                 BlueprintStore.write(fileName, blueprint);
             } catch (final IOException ignored) {}
         }
+        return report;
     }
 
-    /** Occupied live blocks in the loaded world's blueprint volume (air is free). */
-    public static Set<Vec3i> worldObstacles() {
-        final Set<Vec3i> out = new HashSet<>();
+    public static WorldScan.Report scanWorld() {
+        final Set<Vec3i> planned = plannedCells();
         final Minecraft mc = Minecraft.getMinecraft();
         final World world = mc.theWorld;
-        if (world == null) {
-            for (final Blueprint.Block b : blueprint.blocks()) out.add(blueprint.world(b.position()));
-            return out;
+        if (world == null || !sameDimension(world)) {
+            return new WorldScan.Report(
+                planned,
+                0,
+                0,
+                false,
+                WorldScan.DEFAULT_CAP,
+                WorldScan.of(planned, 0, 0, 0, 255));
         }
-        int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE;
-        int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
-        for (final Blueprint.Block b : blueprint.blocks()) {
-            final Vec3i w = blueprint.world(b.position());
-            out.add(w);
-            minX = Math.min(minX, w.x());
-            minY = Math.min(minY, w.y());
-            minZ = Math.min(minZ, w.z());
-            maxX = Math.max(maxX, w.x());
-            maxY = Math.max(maxY, w.y());
-            maxZ = Math.max(maxZ, w.z());
-        }
-        for (final Node n : blueprint.nodes()) {
-            final Vec3i w = blueprint.world(n.position());
-            out.add(w);
-            minX = Math.min(minX, w.x() - 8);
-            minY = Math.min(minY, w.y() - 4);
-            minZ = Math.min(minZ, w.z() - 8);
-            maxX = Math.max(maxX, w.x() + 8);
-            maxY = Math.max(maxY, w.y() + 8);
-            maxZ = Math.max(maxZ, w.z() + 8);
-        }
-        if (minX == Integer.MAX_VALUE) return out;
-        for (int x = minX; x <= maxX; x++) {
-            for (int y = Math.max(0, minY); y <= Math.min(255, maxY); y++) {
-                for (int z = minZ; z <= maxZ; z++) {
-                    if (out.contains(new Vec3i(x, y, z))) continue;
-                    if (world.isAirBlock(x, y, z)) continue;
-                    out.add(new Vec3i(x, y, z));
-                }
+        final WorldScan.Bounds bounds = WorldScan.of(planned, 8, 4, 0, 255);
+        return WorldScan.scan(bounds, planned, WorldScan.DEFAULT_CAP, new WorldScan.Probe() {
+
+            @Override
+            public boolean loaded(final int x, final int y, final int z) {
+                return world.blockExists(x, y, z);
             }
+
+            @Override
+            public boolean occupied(final int x, final int y, final int z) {
+                return !world.isAirBlock(x, y, z);
+            }
+        });
+    }
+
+    private static Set<Vec3i> plannedCells() {
+        final Set<Vec3i> out = new HashSet<>();
+        for (final Blueprint.Block b : blueprint.blocks()) out.add(blueprint.world(b.position()));
+        for (final Node n : blueprint.nodes()) out.add(blueprint.world(n.position()));
+        for (final Hatch h : blueprint.hatches()) out.add(blueprint.world(h.position()));
+        for (final Blueprint.Ae2Endpoint e : blueprint.ae2Endpoints()) out.add(blueprint.world(e.position()));
+        for (final Blueprint.Ae2Edge edge : blueprint.ae2Edges()) {
+            for (final Vec3i p : edge.path()) out.add(blueprint.world(p));
         }
         return out;
     }
@@ -251,5 +311,12 @@ public final class BlueprintSession {
             filter,
             subnetId,
             existing != null ? existing.label() : null);
+    }
+
+    private static void closePicker() {
+        final Minecraft mc = Minecraft.getMinecraft();
+        if (mc == null) return;
+        final GuiScreen open = mc.currentScreen;
+        if (open instanceof HatchPickerGui) mc.displayGuiScreen(null);
     }
 }

@@ -332,6 +332,12 @@ public final class SettingsPanel extends Widget<SettingsPanel> implements Intera
                         PlannerSettings::setBlueprintHideMatched)
                             .about("Hides blueprint blocks a diff file says are already built."),
                     toggle(
+                        "Blueprint legend",
+                        null,
+                        PlannerSettings::blueprintLegend,
+                        PlannerSettings::setBlueprintLegend)
+                            .about("Corner colour key for diffs, 8 vs 32 channel cables, and planned-channels-only."),
+                    toggle(
                         "Cards",
                         PlannerKeys.held(PlannerKeys.FOCUS),
                         PlannerSettings::arFocus,

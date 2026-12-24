@@ -95,9 +95,27 @@ public final class HatchPickerGui extends GuiScreen {
     }
 
     @Override
+    public void updateScreen() {
+        if (!stillValid()) {
+            mc.displayGuiScreen(null);
+            return;
+        }
+        super.updateScreen();
+        if (subnet != null) subnet.updateCursorCounter();
+        if (filter != null) filter.updateCursorCounter();
+    }
+
+    private boolean stillValid() {
+        if (mc == null || mc.theWorld == null || mc.thePlayer == null) return false;
+        if (!BlueprintSession.loaded() || !BlueprintSession.sameDimension(mc.theWorld)) return false;
+        if (world == null || world.y() < 0 || world.y() > 255) return false;
+        return true;
+    }
+
+    @Override
     protected void actionPerformed(final GuiButton button) {
         if (button.id == 200) {
-            save();
+            if (stillValid()) save();
             mc.displayGuiScreen(null);
             return;
         }
@@ -124,19 +142,24 @@ public final class HatchPickerGui extends GuiScreen {
             mc.displayGuiScreen(null);
             return;
         }
-        if (subnet.textboxKeyTyped(typed, key) || filter.textboxKeyTyped(typed, key)) return;
+        if (subnet != null && subnet.textboxKeyTyped(typed, key)) return;
+        if (filter != null && filter.textboxKeyTyped(typed, key)) return;
         super.keyTyped(typed, key);
     }
 
     @Override
     protected void mouseClicked(final int x, final int y, final int button) {
-        subnet.mouseClicked(x, y, button);
-        filter.mouseClicked(x, y, button);
+        if (subnet != null) subnet.mouseClicked(x, y, button);
+        if (filter != null) filter.mouseClicked(x, y, button);
         super.mouseClicked(x, y, button);
     }
 
     @Override
     public void drawScreen(final int mx, final int my, final float pt) {
+        if (!stillValid()) {
+            mc.displayGuiScreen(null);
+            return;
+        }
         drawDefaultBackground();
         drawCenteredString(
             fontRendererObj,
@@ -144,10 +167,14 @@ public final class HatchPickerGui extends GuiScreen {
             width / 2,
             16,
             0xFFFFFF);
-        drawString(fontRendererObj, "Subnet", width / 2 - 120, subnet.yPosition - 10, 0xAAAAAA);
-        drawString(fontRendererObj, "Filter", width / 2 - 120, filter.yPosition - 10, 0xAAAAAA);
-        subnet.drawTextBox();
-        filter.drawTextBox();
+        if (subnet != null) {
+            drawString(fontRendererObj, "Subnet", width / 2 - 120, subnet.yPosition - 10, 0xAAAAAA);
+            subnet.drawTextBox();
+        }
+        if (filter != null) {
+            drawString(fontRendererObj, "Filter", width / 2 - 120, filter.yPosition - 10, 0xAAAAAA);
+            filter.drawTextBox();
+        }
         super.drawScreen(mx, my, pt);
     }
 
@@ -157,13 +184,14 @@ public final class HatchPickerGui extends GuiScreen {
     }
 
     private void save() {
+        if (!stillValid()) return;
         BlueprintSession.putHatch(
             BlueprintSession.newHatch(
                 world,
                 role,
                 tier == null || tier.isEmpty() ? null : tier,
-                empty(filter.getText()),
-                empty(subnet.getText())));
+                empty(filter == null ? null : filter.getText()),
+                empty(subnet == null ? null : subnet.getText())));
         WorldView.say("Hatch: " + label(role));
     }
 
