@@ -13,7 +13,18 @@ Drop JSON into:
 
 Dev game: `run/client/config/gtnhplanner/blueprints/`. Names are a basename only (`ore-line.json`). Paths, `..`, and `.diff.json` as the load name are refused.
 
-Turn on **In the world → Blueprints**. Optional: **Hide matched**, **Blueprint legend**.
+Turn on **In the world → Blueprints**. Optional: **Hide matched**, **Blueprint legend**, **ME hatches**, **Live build list**.
+
+## From an in-game plan
+
+1. Open a plan with machines (recipe cards). The board's **Holo** key, a card's place menu **Lay the plan out in the world**, `/gtnhbp layout`, or the unbound Controls key **Lay the open plan out as holograms**.
+2. The planner closes. Look at a block: new machines sit on the face in front of it, in board order, with a gap. Cards you already placed with L stay where they are. Sneak+R / G / Del still turn, move and remove them.
+3. Right-click a gold hatch seat to pick Input/Output bus or hatch, energy, muffler, maintenance, or ME. Only seats that structure allows are listed when the hologram came from a plan.
+4. AE2 cables (and GT pipes between wired cards) route off the render thread. Channel badges are planned channels. `/gtnhbp route` runs it again against live obstacles in loaded chunks.
+5. The corner list is remaining / needed, from this client's world (no sidecar). `/gtnhbp scan` refreshes it. Cyan = missing, amber = wrong, green = built (hidden if Hide matched).
+6. The layout is written as Blueprint v1 under `config/gtnhplanner/blueprints/<plan-name>.json`. `/gtnhbp export` and `load` round-trip it. `/gtnhbp schematic <name>` writes a `.schematic` of blocks whose names this pack actually has.
+
+Ghost casings fill in a machine at a time after you have looked at that multiblock (the existing world ghosts build the structure). Until then the hologram still shows controllers, hatches and cables.
 
 ## Commands (`/gtnhbp`)
 
@@ -28,6 +39,9 @@ Turn on **In the world → Blueprints**. Optional: **Hide matched**, **Blueprint
 | `slice <y\|all\|up\|down>` | Ghosts and hatch markers on one world Y |
 | `bom` | Materials; placeholders listed separately |
 | `legend` | Toggle the corner colour key |
+| `layout` | Lay the open plan out in the world |
+| `scan` | Compare hologram cells to this world |
+| `schematic [name]` | Write a Schematica file of known blocks |
 | `clear` | Unload |
 
 Right-click a hatch ghost to pick its role (Esc cancels). A blueprint for dimension 0 does not draw in the Nether or End.

@@ -111,4 +111,116 @@ public record Blueprint(String schemaVersion, String coordinateSpace, Meta meta,
             positions = positions == null ? List.of() : List.copyOf(positions);
         }
     }
+
+    public Blueprint withHatches(final List<Hatch> next) {
+        return new Blueprint(
+            schemaVersion,
+            coordinateSpace,
+            meta,
+            origin,
+            facing,
+            nodes,
+            next,
+            blocks,
+            subnets,
+            ae2Endpoints,
+            ae2Edges,
+            constraints);
+    }
+
+    public Blueprint withBlocks(final List<Block> next) {
+        return new Blueprint(
+            schemaVersion,
+            coordinateSpace,
+            meta,
+            origin,
+            facing,
+            nodes,
+            hatches,
+            next,
+            subnets,
+            ae2Endpoints,
+            ae2Edges,
+            constraints);
+    }
+
+    public Blueprint withNodes(final List<Node> next) {
+        return new Blueprint(
+            schemaVersion,
+            coordinateSpace,
+            meta,
+            origin,
+            facing,
+            next,
+            hatches,
+            blocks,
+            subnets,
+            ae2Endpoints,
+            ae2Edges,
+            constraints);
+    }
+
+    public Blueprint withAe2(final List<Ae2Endpoint> ends, final List<Ae2Edge> edges) {
+        return new Blueprint(
+            schemaVersion,
+            coordinateSpace,
+            meta,
+            origin,
+            facing,
+            nodes,
+            hatches,
+            blocks,
+            subnets,
+            ends,
+            edges,
+            constraints);
+    }
+
+    public Blueprint withConstraints(final List<Constraint> next) {
+        return new Blueprint(
+            schemaVersion,
+            coordinateSpace,
+            meta,
+            origin,
+            facing,
+            nodes,
+            hatches,
+            blocks,
+            subnets,
+            ae2Endpoints,
+            ae2Edges,
+            next);
+    }
+
+    public Blueprint withMeta(final Meta next) {
+        return new Blueprint(
+            schemaVersion,
+            coordinateSpace,
+            next,
+            origin,
+            facing,
+            nodes,
+            hatches,
+            blocks,
+            subnets,
+            ae2Endpoints,
+            ae2Edges,
+            constraints);
+    }
+
+    public Blueprint withOrigin(final Origin next) {
+        return new Blueprint(
+            schemaVersion,
+            coordinateSpace,
+            meta,
+            next,
+            facing,
+            nodes,
+            hatches,
+            blocks,
+            subnets,
+            ae2Endpoints,
+            ae2Edges,
+            constraints);
+    }
 }

@@ -2,9 +2,7 @@ package com.gtnhplanner.blueprint.game;
 
 import java.io.IOException;
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -18,19 +16,17 @@ import com.gtnhplanner.blueprint.Blueprint;
 import com.gtnhplanner.blueprint.Blueprint.Hatch;
 import com.gtnhplanner.blueprint.Blueprint.Meta;
 import com.gtnhplanner.blueprint.Blueprint.Node;
-import com.gtnhplanner.blueprint.Blueprint.Origin;
 import com.gtnhplanner.blueprint.BlueprintDiff;
 import com.gtnhplanner.blueprint.BlueprintJson;
 import com.gtnhplanner.blueprint.BlueprintSlice;
 import com.gtnhplanner.blueprint.Blueprints;
-import com.gtnhplanner.blueprint.Facing;
+import com.gtnhplanner.blueprint.HatchIds;
 import com.gtnhplanner.blueprint.HatchRole;
+import com.gtnhplanner.blueprint.LiveDiff;
 import com.gtnhplanner.blueprint.Vec3i;
 import com.gtnhplanner.blueprint.WorldScan;
-import com.gtnhplanner.data.flowchart.Graph;
-import com.gtnhplanner.data.flowchart.Plan;
+import com.gtnhplanner.ui.PlannerSettings;
 import com.gtnhplanner.ui.world.HatchPickerGui;
-import com.gtnhplanner.ui.world.WorldLinks;
 
 /**
  * The blueprint currently drawn in the world, if any. Nothing is shown until one is loaded and the gear toggle is on.
@@ -42,6 +38,8 @@ public final class BlueprintSession {
     @Nullable
     private static String fileName;
     private static boolean loaded;
+    private static boolean fromPlan;
+    private static boolean liveDiff;
     @Nullable
     private static Integer sliceY;
     @Nullable
@@ -89,6 +87,8 @@ public final class BlueprintSession {
         diff = BlueprintDiff.none();
         fileName = null;
         loaded = false;
+        fromPlan = false;
+        liveDiff = false;
         sliceY = null;
         lastScan = null;
         closePicker();
@@ -132,11 +132,53 @@ public final class BlueprintSession {
         diff = BlueprintStore.readDiff(name);
         fileName = name;
         loaded = true;
+        fromPlan = false;
+        liveDiff = false;
         lastScan = null;
+    }
+
+    public static boolean fromPlan() {
+        return fromPlan;
+    }
+
+    public static boolean liveDiff() {
+        return liveDiff;
+    }
+
+    public static void loadFromPlan(final String name, final Blueprint next, final boolean live) {
+        blueprint = next == null ? BlueprintJson.empty() : next;
+        fileName = name;
+        loaded = true;
+        fromPlan = true;
+        liveDiff = live;
+        diff = BlueprintDiff.none();
+        lastScan = null;
+    }
+
+    public static void setBlueprint(final Blueprint next, final boolean save) {
+        if (!loaded || next == null) return;
+        blueprint = next;
+        if (save && fileName != null) {
+            try {
+                BlueprintStore.write(fileName, blueprint);
+            } catch (final IOException ignored) {}
+        }
+    }
+
+    public static void scanLive() {
+        if (!loaded) return;
+        if (!liveDiff && !PlannerSettings.blueprintLiveScan()) return;
+        if (!diff.empty() && !liveDiff) return;
+        final Minecraft mc = Minecraft.getMinecraft();
+        if (mc.theWorld == null || !sameDimension(mc.theWorld)) return;
+        final World world = mc.theWorld;
+        diff = LiveDiff.compare(LiveDiff.cellsOf(blueprint), (x, y, z) -> PlanHologram.probe(world, x, y, z));
+        liveDiff = true;
     }
 
     public static void setDiff(final BlueprintDiff next) {
         diff = next == null ? BlueprintDiff.none() : next;
+        if (!diff.empty()) liveDiff = false;
     }
 
     public static void putHatch(final Hatch hatch) {
@@ -147,6 +189,7 @@ public final class BlueprintSession {
                 BlueprintStore.write(fileName, blueprint);
             } catch (final IOException ignored) {}
         }
+        if (fromPlan) PlanHologram.queueRoute();
     }
 
     public static Hatch hatchAt(final Vec3i world) {
@@ -211,78 +254,30 @@ public final class BlueprintSession {
     }
 
     public static Blueprint exportPlan(final String name) {
-        final Plan plan = Plan.loaded();
-        final List<Node> nodes = new ArrayList<>();
-        final Minecraft mc = Minecraft.getMinecraft();
-        final int dim = mc.theWorld == null ? 0 : mc.theWorld.provider.dimensionId;
-        Origin origin = Origin.ZERO;
-        boolean originSet = false;
-        if (plan != null) {
-            for (final Graph graph : plan.getGraphs()) {
-                for (final com.gtnhplanner.data.flowchart.Node n : graph.nodes.values()) {
-                    for (final int[] link : n.worldLinks) {
-                        if (link.length < 4) continue;
-                        if (!originSet) {
-                            origin = new Origin(link[1], link[2], link[3], link[0]);
-                            originSet = true;
-                        }
-                        final Facing facing = Facing.ofIndex(WorldLinks.facing(link));
-                        nodes.add(
-                            new Node(
-                                n.id.toString(),
-                                n.machineName,
-                                "machine",
-                                null,
-                                0,
-                                new Vec3i(link[1] - origin.x(), link[2] - origin.y(), link[3] - origin.z()),
-                                facing,
-                                null,
-                                null,
-                                null,
-                                null,
-                                n.id.toString(),
-                                null,
-                                WorldLinks.size(link) > 0 ? new Blueprint.Size(
-                                    WorldLinks.size(link),
-                                    WorldLinks.size(link),
-                                    WorldLinks.size(link)) : null));
-                    }
-                }
-            }
+        if (loaded) {
+            return blueprint.withMeta(
+                new Meta(
+                    name,
+                    blueprint.meta()
+                        .description(),
+                    blueprint.meta()
+                        .gtnhVersion(),
+                    "gtnh-planner-mod",
+                    Instant.now()
+                        .toString(),
+                    blueprint.meta()
+                        .plannerPlanId()));
         }
-        return new Blueprint(
-            Blueprint.SCHEMA,
-            Blueprint.RELATIVE,
-            new Meta(
-                name,
-                null,
-                null,
-                "gtnh-planner-mod",
-                Instant.now()
-                    .toString(),
-                plan == null ? null : planId(plan)),
-            originSet ? origin : new Origin(0, 64, 0, dim),
-            Facing.SOUTH,
-            nodes,
-            blueprint.hatches(),
-            blueprint.blocks(),
-            blueprint.subnets(),
-            blueprint.ae2Endpoints(),
-            blueprint.ae2Edges(),
-            blueprint.constraints());
-    }
-
-    @Nullable
-    private static String planId(final Plan plan) {
-        try {
-            return plan.getGraphs()
-                .isEmpty() ? null
-                    : plan.getGraphs()
-                        .get(0)
-                        .planId();
-        } catch (final RuntimeException e) {
-            return null;
-        }
+        return PlanHologram.exportCurrent()
+            .withMeta(
+                new Meta(
+                    name,
+                    null,
+                    null,
+                    "gtnh-planner-mod",
+                    Instant.now()
+                        .toString(),
+                    null));
     }
 
     public static Hatch newHatch(final Vec3i world, final HatchRole role, @Nullable final String tier,
@@ -297,19 +292,24 @@ public final class BlueprintSession {
             : world;
         final Hatch existing = hatchAt(world);
         final String id = existing != null ? existing.id() : "h-" + UUID.randomUUID();
+        final com.gtnhplanner.blueprint.HatchIds.Item item = HatchIds.of(role, role == HatchRole.ENERGY ? tier : null);
+        final String registry = item != null ? item.registryName() : existing != null ? existing.registryName() : null;
+        final int meta = item != null ? item.meta() : existing != null ? existing.meta() : 0;
+        final String subnet = subnetId != null ? subnetId
+            : role.me() ? com.gtnhplanner.blueprint.Ae2Plan.MAIN : existing != null ? existing.subnetId() : null;
         return new Hatch(
             id,
             existing != null ? existing.nodeId() : null,
             role,
             local,
             existing != null ? existing.side() : null,
-            existing != null ? existing.registryName() : null,
-            existing != null ? existing.meta() : 0,
-            existing != null ? existing.gtMetaId() : null,
+            registry,
+            meta,
+            item != null ? item.meta() : existing != null ? existing.gtMetaId() : null,
             tier,
             existing != null ? existing.slotIndex() : null,
             filter,
-            subnetId,
+            subnet,
             existing != null ? existing.label() : null);
     }
 

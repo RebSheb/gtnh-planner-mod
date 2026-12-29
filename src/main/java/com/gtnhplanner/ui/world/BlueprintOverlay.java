@@ -23,6 +23,7 @@ import com.gtnhplanner.blueprint.Blueprint.Ae2Edge;
 import com.gtnhplanner.blueprint.Blueprint.Block;
 import com.gtnhplanner.blueprint.Blueprint.Hatch;
 import com.gtnhplanner.blueprint.Blueprint.Node;
+import com.gtnhplanner.blueprint.BlueprintBom;
 import com.gtnhplanner.blueprint.BlueprintDiff;
 import com.gtnhplanner.blueprint.BlueprintP2p;
 import com.gtnhplanner.blueprint.BlueprintSlice;
@@ -32,11 +33,13 @@ import com.gtnhplanner.blueprint.ae2.Ae2CableType;
 import com.gtnhplanner.blueprint.ae2.Ae2Color;
 import com.gtnhplanner.blueprint.ae2.Ae2Edges;
 import com.gtnhplanner.blueprint.game.BlueprintSession;
+import com.gtnhplanner.blueprint.game.PlanHologram;
 import com.gtnhplanner.ui.PlannerSettings;
 import com.gtnhplanner.ui.theme.Hyb;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.InputEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * Optional hologram for a loaded blueprint: tinted ghosts, hatch seats, AE2 cable tubes. Does nothing when the gear
@@ -97,6 +100,7 @@ public final class BlueprintOverlay {
                 if (!BlueprintSession.showsLayer(w.y())) continue;
                 WorldMarks.outline(w.x(), w.y(), w.z(), 0xFFD54F, 0.03f, 2.2f, 0.9f);
             }
+            for (final Blueprint.Constraint c : b.constraints()) drawConstraint(c);
             for (final Ae2Edge edge : b.ae2Edges()) drawCable(b, edge);
             for (final BlueprintP2p.Pair pair : BlueprintP2p.pairs(b)) {
                 if (!BlueprintSession.showsLayer(
@@ -163,6 +167,27 @@ public final class BlueprintOverlay {
         WorldMarks.fill(w.x(), w.y(), w.z(), rgb, alpha, 0.04f);
         if (dash) WorldMarks.outlineDashed(w.x(), w.y(), w.z(), rgb, 0.01f, 1.4f, 0.7f);
         else WorldMarks.outline(w.x(), w.y(), w.z(), rgb, 0.01f, 1.4f, tint == null ? 0.45f : 0.8f);
+    }
+
+    @SubscribeEvent
+    public void onTick(final TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        PlanHologram.tick();
+    }
+
+    private static void drawConstraint(final Blueprint.Constraint c) {
+        if (c.positions()
+            .size() < 2) return;
+        if (!"power_route".equals(c.kind())) return;
+        final Vec3i a = c.positions()
+            .get(0),
+            b = c.positions()
+                .get(
+                    c.positions()
+                        .size() - 1);
+        if (!BlueprintSession.showsLayer(a.y()) && !BlueprintSession.showsLayer(b.y())) return;
+        WorldMarks
+            .lineDashed(a.x() + 0.5, a.y() + 0.5, a.z() + 0.5, b.x() + 0.5, b.y() + 0.5, b.z() + 0.5, 0xFFD54F, 2f);
     }
 
     private static void drawCable(final Blueprint b, final Ae2Edge edge) {
@@ -286,6 +311,18 @@ public final class BlueprintOverlay {
                 y = swatch(font, x, y, 0xE53935, "mixed colour / overload");
                 y = swatch(font, x, y, P2P, "P2P pair");
                 font.drawStringWithShadow("planned channels only", x, y, 0xB0BEC5);
+                y += 12;
+            }
+            final BlueprintBom.Report bom = BlueprintBom.of(BlueprintSession.blueprint(), BlueprintSession.diff());
+            int shown = 0;
+            for (final BlueprintBom.Line line : bom.craft()) {
+                if (line.remaining() <= 0) continue;
+                font.drawStringWithShadow(line.remaining() + "/" + line.needed() + "  " + line.name(), x, y, 0xFFE082);
+                y += 10;
+                if (++shown >= 8) break;
+            }
+            if (shown == 0 && BlueprintSession.liveDiff()) {
+                font.drawStringWithShadow("Build list: nothing left", x, y, 0x81C784);
             }
         } finally {
             GL11.glPopAttrib();

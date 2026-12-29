@@ -34,7 +34,8 @@ public class BlueprintCommand extends CommandBase {
 
     @Override
     public String getCommandUsage(final ICommandSender sender) {
-        return "/" + COMMAND_NAME + " <list|load|export|diff|route|slice|bom|reload|legend|clear> [arg]";
+        return "/" + COMMAND_NAME
+            + " <list|load|export|diff|route|slice|bom|reload|legend|clear|layout|scan|schematic> [arg]";
     }
 
     @Override
@@ -58,6 +59,9 @@ public class BlueprintCommand extends CommandBase {
             case "bom" -> bom(sender);
             case "reload" -> reload(sender);
             case "legend" -> legend(sender);
+            case "layout" -> layout(sender);
+            case "scan" -> scan(sender);
+            case "schematic" -> schematic(sender, arg(args, 1));
             case "clear" -> {
                 BlueprintSession.clear();
                 say(sender, EnumChatFormatting.GRAY, "Blueprint cleared.");
@@ -79,6 +83,9 @@ public class BlueprintCommand extends CommandBase {
             "bom",
             "reload",
             "legend",
+            "layout",
+            "scan",
+            "schematic",
             "clear");
         if (args.length == 2 && ("load".equals(args[0]) || "diff".equals(args[0]) || "export".equals(args[0]))) {
             final List<String> names = new ArrayList<>(BlueprintStore.list());
@@ -250,6 +257,53 @@ public class BlueprintCommand extends CommandBase {
         }
         if (report.matchedSubtracted() > 0)
             say(sender, EnumChatFormatting.AQUA, "Subtracted " + report.matchedSubtracted() + " matched cell(s).");
+    }
+
+    private static void layout(final ICommandSender sender) {
+        final String msg = com.gtnhplanner.blueprint.game.PlanHologram.layoutNow();
+        say(sender, EnumChatFormatting.AQUA, msg == null ? "Could not lay the plan out." : msg);
+    }
+
+    private static void scan(final ICommandSender sender) {
+        if (!BlueprintSession.loaded()) {
+            say(sender, EnumChatFormatting.RED, "Load a blueprint first.");
+            return;
+        }
+        BlueprintSession.scanLive();
+        final BlueprintBom.Report report = BlueprintBom.of(BlueprintSession.blueprint(), BlueprintSession.diff());
+        int missing = 0, wrong = 0, ok = 0;
+        for (final BlueprintBom.Line line : report.craft()) {
+            missing += line.remaining();
+            ok += line.needed() - line.remaining();
+        }
+        if (!BlueprintSession.diff()
+            .wrong()
+            .isEmpty())
+            wrong = BlueprintSession.diff()
+                .wrong()
+                .size();
+        say(
+            sender,
+            EnumChatFormatting.AQUA,
+            "World scan: " + ok + " built, " + missing + " missing, " + wrong + " wrong.");
+    }
+
+    private static void schematic(final ICommandSender sender, final String name) {
+        if (!BlueprintSession.loaded()) {
+            say(sender, EnumChatFormatting.RED, "Load a blueprint first.");
+            return;
+        }
+        final String file = name != null ? name : BlueprintSession.fileName();
+        if (file == null || !BlueprintNames.safe(file)) {
+            say(sender, EnumChatFormatting.RED, "Need a safe name: /gtnhbp schematic <name>");
+            return;
+        }
+        try {
+            final var path = com.gtnhplanner.blueprint.game.SchematicExport.write(file, BlueprintSession.blueprint());
+            say(sender, EnumChatFormatting.GREEN, "Wrote " + path.getFileName() + " (blocks this pack knows).");
+        } catch (final IOException e) {
+            say(sender, EnumChatFormatting.RED, e.getMessage() == null ? "Could not write schematic." : e.getMessage());
+        }
     }
 
     private static void legend(final ICommandSender sender) {

@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderBlocks;
@@ -95,6 +97,41 @@ final class StructureGhostBuilder {
     /** A built ghost's blocks, each {dx, dy, dz} from the controller, its front to the south. */
     static List<int[]> blocks(final StructureGhosts.Ghost ghost) {
         return ((Built) ghost.built()).blocks();
+    }
+
+    /**
+     * Blocks of a ghost with the dummy world's registry name and meta. GregTech machines use the tile's meta id. Hatch
+     * tiles are marked so the blueprint can sit a seat on them.
+     */
+    static List<StructureGhosts.NamedCell> namedCells(final StructureGhosts.Ghost ghost) {
+        final Built built = (Built) ghost.built();
+        final List<StructureGhosts.NamedCell> out = new ArrayList<>();
+        for (final int[] b : built.blocks()) {
+            final int wx = MultiblockRenderer.PLACE_X + b[0], wy = MultiblockRenderer.PLACE_Y + b[1],
+                wz = MultiblockRenderer.PLACE_Z + b[2];
+            final Block block = built.world()
+                .getBlock(wx, wy, wz);
+            if (block == null || block == Blocks.air) continue;
+            final Object nameObj = Block.blockRegistry.getNameForObject(block);
+            final String name = nameObj == null ? null : nameObj.toString();
+            int meta = built.world()
+                .getBlockMetadata(wx, wy, wz);
+            boolean hatch = false;
+            final net.minecraft.tileentity.TileEntity tile = built.world()
+                .getTileEntity(wx, wy, wz);
+            if (tile instanceof final IGregTechTileEntity gt) {
+                meta = gt.getMetaTileID();
+                final Object machine = gt.getMetaTileEntity();
+                if (machine != null) hatch = HatchKind.roleOf(machine.getClass().getSimpleName()) != null;
+            }
+            out.add(new StructureGhosts.NamedCell(b[0], b[1], b[2], name, meta, hatch));
+        }
+        return out;
+    }
+
+    @Nullable
+    static ItemStack hatchSample(final int kind) {
+        return HatchSeats.sample(kind);
     }
 
     /**

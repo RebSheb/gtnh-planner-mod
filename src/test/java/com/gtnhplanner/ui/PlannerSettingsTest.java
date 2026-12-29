@@ -78,5 +78,7 @@ class PlannerSettingsTest {
         assertFalse(PlannerSettings.blueprints());
         PlannerSettings.setBlueprints(true);
         assertTrue(PlannerSettings.blueprints());
+        assertTrue(PlannerSettings.blueprintPreferMe());
+        assertTrue(PlannerSettings.blueprintLiveScan());
     }
 }

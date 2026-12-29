@@ -50,6 +50,7 @@ public final class PlannerKeys {
     static final KeyBinding REMOVE = new KeyBinding("key.gtnhplanner.remove", Keyboard.KEY_DELETE, CATEGORY);
     public static final KeyBinding FOCUS = new KeyBinding("key.gtnhplanner.focus", Keyboard.KEY_U, CATEGORY);
     public static final KeyBinding LABELS = new KeyBinding("key.gtnhplanner.labels", Keyboard.KEY_I, CATEGORY);
+    public static final KeyBinding HOLO = new KeyBinding("key.gtnhplanner.holo", Keyboard.KEY_NONE, CATEGORY);
 
     private static final KeyBinding[] BY_CODE = { ROTATE, PICK_UP, REMOVE, FOCUS, LABELS };
 
@@ -158,7 +159,7 @@ public final class PlannerKeys {
 
     public static void register() {
         for (final KeyBinding k : new KeyBinding[] { MINIMAP, ZOOM_IN, ZOOM_OUT, PAN_UP, PAN_DOWN, PAN_LEFT, PAN_RIGHT,
-            RECENTRE, AR, LINK, PIN_LIST, TASK_SHOW, ROTATE, PICK_UP, REMOVE, FOCUS, LABELS })
+            RECENTRE, AR, LINK, PIN_LIST, TASK_SHOW, ROTATE, PICK_UP, REMOVE, FOCUS, LABELS, HOLO })
             ClientRegistry.registerKeyBinding(k);
     }
 
@@ -179,6 +180,7 @@ public final class PlannerKeys {
             WorldView.say(PlannerSettings.arLens() ? "Plan over the world: on" : "Plan over the world: off");
         }
         while (LINK.isPressed()) LinkTarget.beginForCrosshair();
+        while (HOLO.isPressed()) com.gtnhplanner.blueprint.game.PlanHologram.requestFromPlan();
         while (PIN_LIST.isPressed()) {
             PlannerSettings.setPinList(!PlannerSettings.pinList());
             (PlannerSettings.pinList() ? com.gtnhplanner.ui.sound.Sfx.TOGGLE_ON
