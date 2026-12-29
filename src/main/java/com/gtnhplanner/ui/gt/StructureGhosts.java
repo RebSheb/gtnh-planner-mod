@@ -128,6 +128,9 @@ public final class StructureGhosts {
      * A hatch the structure will take, in the same unrotated space as {@link #blocks}: where it stands, the step out
      * of its front, and whether that seat is a fluid hatch or an item bus, on the way out or the way in.
      */
+       /** A ghost block in unrotated controller space, with the dummy world's id when it had one. */
+    public record NamedCell(int dx, int dy, int dz, @Nullable String registryName, int meta, boolean hatch) {}
+
     public record Hatch(int dx, int dy, int dz, int fx, int fy, int fz, boolean fluid, boolean output, int roles) {
 
         /** A pipe hatch: item bus or fluid hatch of that direction. */
@@ -175,6 +178,25 @@ public final class StructureGhosts {
             return StructureGhostBuilder.allHatches(ghost);
         } catch (final LinkageError | RuntimeException e) {
             return java.util.List.of();
+        }
+    }
+
+    /** Ghost voxels with registry names, empty when GregTech is missing or the ghost has none. */
+    public static java.util.List<NamedCell> namedCells(final Ghost ghost) {
+        try {
+            return StructureGhostBuilder.namedCells(ghost);
+        } catch (final LinkageError | RuntimeException e) {
+            return java.util.List.of();
+        }
+    }
+
+    /** A sample hatch stack of that {@link com.gtnhplanner.logistics.HatchKind} bit index, or null. */
+    @Nullable
+    public static ItemStack hatchSample(final int kind) {
+        try {
+            return StructureGhostBuilder.hatchSample(kind);
+        } catch (final LinkageError | RuntimeException e) {
+            return null;
         }
     }
 

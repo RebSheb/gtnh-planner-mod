@@ -233,6 +233,27 @@ public final class PlannerSettings {
         set("world.blueprintLegend", on);
     }
 
+    /** ME buses and hatches on item/fluid seats when laying a plan out in the world. */
+    public static boolean blueprintPreferMe() {
+        return bool("world.blueprintPreferMe", true);
+    }
+
+    public static void setBlueprintPreferMe(final boolean on) {
+        set("world.blueprintPreferMe", on);
+    }
+
+    /**
+     * Compare planned cells to the client's world (built / missing / wrong) instead of waiting for a sidecar. A loaded
+     * sidecar still wins when it is not empty.
+     */
+    public static boolean blueprintLiveScan() {
+        return bool("world.blueprintLiveScan", true);
+    }
+
+    public static void setBlueprintLiveScan(final boolean on) {
+        set("world.blueprintLiveScan", on);
+    }
+
     /** The plan overlaid on the world: its placed cards over their blocks, with their wires. */
     public static boolean arLens() {
         return bool("world.ar", true);

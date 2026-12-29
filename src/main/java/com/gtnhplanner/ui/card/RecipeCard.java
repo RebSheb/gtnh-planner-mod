@@ -2186,6 +2186,10 @@ public final class RecipeCard extends ParentWidget<RecipeCard> implements Intera
                 Hyb.INK,
                 false,
                 this::placeInWorld));
+        rows.add(
+            PickList.Entry.of(
+                "Lay the plan out in the world",
+                () -> com.gtnhplanner.blueprint.game.PlanHologram.requestFromPlan()));
         if (placed()) rows.add(
             PickList.Entry
                 .of("Remove from the world", () -> com.gtnhplanner.ui.world.WorldLinks.clear(session.graph(), node)));

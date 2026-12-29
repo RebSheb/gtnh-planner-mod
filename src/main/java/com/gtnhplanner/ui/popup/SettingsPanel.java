@@ -324,13 +324,25 @@ public final class SettingsPanel extends Widget<SettingsPanel> implements Intera
                     toggle("Shared bus", null, PlannerSettings::sharedPipes, PlannerSettings::setSharedPipes)
                         .about("Joins machines moving the same thing onto one pipe."),
                     toggle("Blueprints", null, PlannerSettings::blueprints, PlannerSettings::setBlueprints).about(
-                        "Shows a loaded blueprint hologram and AE2 cables. Load one with /gtnhbp. Off until you turn it on."),
+                        "Shows a hologram of a loaded blueprint or a plan laid out in the world. Off until you turn it on (the Holo key turns it on)."),
+                    toggle(
+                        "ME hatches",
+                        null,
+                        PlannerSettings::blueprintPreferMe,
+                        PlannerSettings::setBlueprintPreferMe)
+                            .about("When laying a plan out, pick ME buses and hatches on item and fluid seats."),
+                    toggle(
+                        "Live build list",
+                        null,
+                        PlannerSettings::blueprintLiveScan,
+                        PlannerSettings::setBlueprintLiveScan).about(
+                            "Compare hologram blocks to this world. A dropped diff file still wins when present."),
                     toggle(
                         "Hide matched",
                         null,
                         PlannerSettings::blueprintHideMatched,
                         PlannerSettings::setBlueprintHideMatched)
-                            .about("Hides blueprint blocks a diff file says are already built."),
+                            .about("Hides blueprint blocks the world (or a diff file) already matches."),
                     toggle(
                         "Blueprint legend",
                         null,

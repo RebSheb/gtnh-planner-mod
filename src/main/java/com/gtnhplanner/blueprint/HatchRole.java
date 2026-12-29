@@ -55,6 +55,39 @@ public enum HatchRole {
         return this == ME_ITEM_IN || this == ME_ITEM_OUT || this == ME_FLUID_IN || this == ME_FLUID_OUT;
     }
 
+    /** The ME bus or hatch that occupies the same seat as this pipe hatch, or this role if it has none. */
+    public HatchRole meVariant() {
+        return switch (this) {
+            case ITEM_IN -> ME_ITEM_IN;
+            case ITEM_OUT -> ME_ITEM_OUT;
+            case FLUID_IN -> ME_FLUID_IN;
+            case FLUID_OUT -> ME_FLUID_OUT;
+            default -> this;
+        };
+    }
+
+    /** The item/fluid seat this ME role sits in, or this role. */
+    public HatchRole seatRole() {
+        return switch (this) {
+            case ME_ITEM_IN -> ITEM_IN;
+            case ME_ITEM_OUT -> ITEM_OUT;
+            case ME_FLUID_IN -> FLUID_IN;
+            case ME_FLUID_OUT -> FLUID_OUT;
+            default -> this;
+        };
+    }
+
+    /**
+     * Whether a structure seat whose {@code bits} came from {@link com.gtnhplanner.logistics.HatchKind} will take this
+     * role. An ME bus is allowed on a matching item/fluid seat even when the definition did not name ME separately.
+     */
+    public boolean takes(final int bits) {
+        if (bitIndex < 0) return bits == 0;
+        if ((bits & bit()) != 0) return true;
+        final HatchRole seat = seatRole();
+        return seat != this && (bits & seat.bit()) != 0;
+    }
+
     public static HatchRole parse(final String text) {
         if (text == null || text.isBlank()) return ITEM_IN;
         final String t = text.trim()

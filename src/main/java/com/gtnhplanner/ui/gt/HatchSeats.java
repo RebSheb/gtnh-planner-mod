@@ -297,6 +297,12 @@ final class HatchSeats {
         return trigger;
     }
 
+    @Nullable
+    static ItemStack sample(final int kind) {
+        if (kind < 0 || kind >= HatchKind.KIND_COUNT) return null;
+        return samples()[kind];
+    }
+
     private static ItemStack[] samples() {
         if (samples != null) return samples;
         final ItemStack[] out = new ItemStack[HatchKind.KIND_COUNT];

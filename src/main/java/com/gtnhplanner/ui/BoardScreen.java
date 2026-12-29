@@ -162,6 +162,19 @@ public final class BoardScreen extends ModularScreen {
             fit("Fit"),
             tight("Fit"));
         toolbar.key(
+            2,
+            named(
+                parts,
+                "holo",
+                key(
+                    () -> "Holo",
+                    () -> true,
+                    "Lay this plan out in the world as holograms. Move and turn them with sneak+R/G/Del. Hatches and AE2 cables follow.",
+                    fit("Holo"),
+                    () -> com.gtnhplanner.blueprint.game.PlanHologram.requestFromPlan())),
+            fit("Holo"),
+            tight("Holo"));
+        toolbar.key(
             3,
             named(
                 parts,

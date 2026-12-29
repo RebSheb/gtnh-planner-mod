@@ -197,6 +197,22 @@ public final class WorldLinks {
         return (Math.floorMod(Math.round(yaw / 90f), 4) + 2) & 3;
     }
 
+    /** One card's world spot for a bulk layout. */
+    public record Place(Node node, int dim, int x, int y, int z, int facing, int size) {}
+
+    /** Places several cards as one undo step. Does not steal spots from other plans. */
+    public static void assignAll(final Graph graph, final java.util.List<Place> places) {
+        if (graph == null || places == null || places.isEmpty()) return;
+        PlanAPI.recordEdit(graph, () -> {
+            for (final Place p : places) {
+                if (p.node() == null) continue;
+                moveWithin(graph, p.node(), link(p.dim(), p.x(), p.y(), p.z(), p.facing(), p.size()), false);
+            }
+        });
+        WorldIndex.changed();
+        PlanAPI.save();
+    }
+
     /** Unlinks every block of the card. */
     public static void clear(final Graph graph, final Node node) {
         if (node.worldLinks.isEmpty()) return;

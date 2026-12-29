@@ -1,5 +1,6 @@
 package com.gtnhplanner.ui.world;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.client.gui.GuiButton;
@@ -11,6 +12,7 @@ import org.lwjgl.input.Keyboard;
 import com.gtnhplanner.blueprint.HatchRole;
 import com.gtnhplanner.blueprint.Vec3i;
 import com.gtnhplanner.blueprint.game.BlueprintSession;
+import com.gtnhplanner.blueprint.game.PlanHologram;
 import com.gtnhplanner.machines.web.EnergyHatches;
 
 /**
@@ -24,7 +26,7 @@ public final class HatchPickerGui extends GuiScreen {
     private String tier;
     private GuiTextField subnet;
     private GuiTextField filter;
-    private final List<HatchRole> roles = List.of(HatchRole.values());
+    private final List<HatchRole> roles;
 
     public HatchPickerGui(final Vec3i world, final HatchRole current, final String subnetId, final String filterText,
         final String tier) {
@@ -33,6 +35,17 @@ public final class HatchPickerGui extends GuiScreen {
         this.tier = tier == null ? "" : tier;
         this.subnetStart = subnetId == null ? "" : subnetId;
         this.filterStart = filterText == null ? "" : filterText;
+        this.roles = allowedRoles(world, this.role);
+    }
+
+    private static List<HatchRole> allowedRoles(final Vec3i world, final HatchRole current) {
+        final int bits = PlanHologram.seatBits(world);
+        final List<HatchRole> out = new ArrayList<>();
+        for (final HatchRole r : HatchRole.values()) {
+            if (r == HatchRole.OTHER) continue;
+            if (bits == 0 || r.takes(bits) || r == current) out.add(r);
+        }
+        return out.isEmpty() ? List.of(HatchRole.ITEM_IN) : out;
     }
 
     private String subnetStart;
